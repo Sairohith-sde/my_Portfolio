@@ -6,9 +6,8 @@ import { portfolioData } from '../data/portfolioData';
 export default function Hero() {
   const roles = [
     'Full-Stack Software Engineer',
-    'Applied AI & Systems Developer',
-    'Autonomous Multi-Agent Architect',
-    'High-Performance Tooling Builder'
+    'Applied AI & LLM Systems Engineer',
+    'Agentic Automations Workflow Builder'
   ];
 
   const [roleIndex, setRoleIndex] = useState(0);

@@ -3,7 +3,7 @@ export const portfolioData = {
     "name": "Sai Rohith",
     "fullName": "Sai Rohith Pothuganti",
     "title": "Full-Stack SDE & Applied AI Engineer",
-    "status": "Open to SDE & AI Roles / Internships",
+    "status": "Open to SDE & AI Engineering Opportunities",
     "location": "Amaravati, India",
     "email": "rohithsai523@gmail.com",
     "github": "https://github.com/Sairohith-sde",
