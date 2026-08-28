@@ -57,6 +57,7 @@ export default function Projects() {
         {filteredProjects.map((project) => (
           <div
             key={project.id}
+            data-card="true"
             className="group relative rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/20 backdrop-blur-sm"
           >
             {/* Top Row: Badge & Links */}

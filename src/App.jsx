@@ -7,10 +7,12 @@ import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import RagChatbot from './components/RagChatbot'
+import CustomCursor from './components/CustomCursor'
 
 export default function App() {
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 bg-grid-pattern relative selection:bg-cyan-500 selection:text-slate-950">
+      <CustomCursor />
       <Navbar />
       <main>
         <Hero />
