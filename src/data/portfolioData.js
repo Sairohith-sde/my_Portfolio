@@ -28,6 +28,41 @@ export const portfolioData = {
   },
   "projects": [
     {
+      "id": "vocalrohith",
+      "title": "VocalRohith AI",
+      "category": "ai",
+      "subtitle": "Interactive AI Voice Digital Twin & Knowledge Agent",
+      "description": "Low-latency voice-first AI digital twin engineered with a WhisperFlow-style audio pipeline, Bi-Gram RAG vector retrieval, Gemini multi-turn reasoning, and Microsoft Edge Neural Text-to-Speech.",
+      "longDescription": "Engineered an end-to-end voice AI assistant featuring browser hardware DSP noise suppression, intelligent disfluency and filler-word stripping, animated HTML5 canvas equalizer waveform, barge-in interruption, and in-memory serverless audio streaming.",
+      "tags": [
+        "FastAPI",
+        "Python",
+        "Google GenAI",
+        "RAG",
+        "Edge-TTS",
+        "Web Speech API",
+        "Scikit-Learn"
+      ],
+      "github": "https://github.com/Sairohith-sde/voice_faq_bot",
+      "liveDemo": "https://vocalrohithai.vercel.app/",
+      "badge": "Flagship · Voice AI",
+      "accent": "from-cyan-500/20 to-purple-600/20",
+      "metrics": [
+        {
+          "label": "Voice Latency",
+          "value": "< 400ms Streaming"
+        },
+        {
+          "label": "Pipeline",
+          "value": "WhisperFlow + RAG"
+        },
+        {
+          "label": "Audio Model",
+          "value": "Microsoft Neural TTS"
+        }
+      ]
+    },
+    {
       "id": "agentflow",
       "title": "Agentflow AI",
       "category": "ai",

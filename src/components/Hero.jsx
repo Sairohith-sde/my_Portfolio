@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Terminal, Mail, Layers, BookOpen, Code2, MapPin } from 'lucide-react';
+import { ArrowRight, Terminal, Mail, Layers, BookOpen, Code2, MapPin, Mic } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { portfolioData } from '../data/portfolioData';
 
@@ -79,6 +79,17 @@ export default function Hero() {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="https://vocalrohithai.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-lg shadow-purple-500/25 active:scale-95 transition-all border border-purple-400/30 group"
+            >
+              <Mic className="w-4 h-4 text-cyan-300 animate-pulse group-hover:scale-110 transition-transform" />
+              <span>Talk to VocalRohith AI</span>
+              <span className="text-[10px] bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono border border-emerald-400/30">Live Voice</span>
+            </a>
+
             <a
               href="#projects"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all"

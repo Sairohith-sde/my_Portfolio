@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Copy, Check, Menu, X, Mail } from 'lucide-react';
+import { Download, Copy, Check, Menu, X, Mail, Mic } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import confetti from 'canvas-confetti';
 import { portfolioData } from '../data/portfolioData';
@@ -115,6 +115,17 @@ export default function Navbar() {
               </>
             )}
           </button>
+
+          {/* Voice AI Live Link */}
+          <a
+            href="https://vocalrohithai.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 transition-all active:scale-95 shadow-sm shadow-cyan-500/10 cursor-pointer"
+          >
+            <Mic className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+            <span className="hidden sm:inline">Voice AI</span>
+          </a>
 
           {/* Glowing Resume Download Button */}
           <button

@@ -4,6 +4,25 @@ import { portfolioData } from '../data/portfolioData';
 export function buildKnowledgeBase() {
   const documents = [
     {
+      id: 'vocalrohith',
+      title: 'VocalRohith AI — Interactive AI Voice Twin & RAG Agent',
+      category: 'project',
+      keywords: ['vocalrohith', 'voice', 'speech', 'audio', 'tts', 'edge-tts', 'stt', 'whisperflow', 'digital twin', 'waveform', 'canvas', 'fastapi', 'gemini', 'barge-in', 'dsp', 'noise suppression'],
+      sourceName: 'VocalRohith AI System Spec',
+      sourceUrl: portfolioData.projects.find(p => p.id === 'vocalrohith')?.liveDemo || 'https://vocalrohithai.vercel.app/',
+      githubUrl: portfolioData.projects.find(p => p.id === 'vocalrohith')?.github || 'https://github.com/Sairohith-sde/voice_faq_bot',
+      summary: 'VocalRohith AI is a real-time voice-first conversational digital twin powered by FastAPI, Google Gemini multi-turn reasoning, Bi-gram RAG retrieval, Microsoft Edge Neural TTS, and Web Speech API with active DSP noise suppression.',
+      content: `VocalRohith AI (Voice Digital Twin & FAQ Agent):
+- Voice-First Architecture: Web Speech API with browser-level DSP noise cancellation, acoustic echo suppression, and AGC.
+- WhisperFlow Disfluency Stripper: Regex-powered conversational cleaner that removes fillers (uh, um, like) and stutters.
+- Bi-Gram TF-IDF Vector RAG: Sublinear TF-IDF indexing project titles and case studies with 100% precision.
+- Cascading Multi-Model Reasoning: Multi-turn failover pool with Gemini models.
+- HTML5 Canvas Equalizer Waveform: Real-time visual audio frequency spectrum with instant barge-in audio cutoff.
+- In-Memory Serverless Audio: Base64 audio streaming with zero disk dependency on Vercel Serverless.
+- Live Deployment: https://vocalrohithai.vercel.app/
+- GitHub: https://github.com/Sairohith-sde/voice_faq_bot`
+    },
+    {
       id: 'agentflow',
       title: 'Agentflow AI — Autonomous Multi-Agent Platform',
       category: 'project',

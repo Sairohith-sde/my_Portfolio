@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles, Bot, User, RotateCcw, ChevronDown, ExternalLink, ArrowRight } from 'lucide-react';
+import { MessageSquare, X, Send, Sparkles, Bot, User, RotateCcw, ChevronDown, ExternalLink, ArrowRight, Mic } from 'lucide-react';
 import { buildKnowledgeBase, retrieveContext, generateRagResponse } from '../utils/ragEngine';
 
 export default function RagChatbot() {
@@ -8,8 +8,9 @@ export default function RagChatbot() {
     {
       id: 'welcome',
       sender: 'assistant',
-      text: `Hi there! I'm **Sai Rohith's RAG AI Assistant**.\n\nI can answer technical questions about his **verified projects**, system architectures (**5-Agent loop**, **Ollama fallback**, **AST parsing**), tech stack, and availability for SDE & AI roles.\n\nWhat would you like to explore?`,
+      text: `Hi there! I'm **Sai Rohith's RAG AI Assistant**.\n\nI can answer technical questions about his **verified projects** (like **VocalRohith AI**, **Agentflow AI 5-Agent loop**, **GreenOps**, **Sahayak AI**), tech stack, and availability for SDE & AI roles.\n\nWhat would you like to explore?`,
       sources: [
+        { title: 'VocalRohith AI', url: 'https://vocalrohithai.vercel.app/' },
         { title: 'Agentflow AI', url: 'https://agentflow-client.vercel.app/' },
         { title: 'GreenOps Code Auditor', url: 'https://greenops-code-auditor-eight.vercel.app/' }
       ],
@@ -24,6 +25,7 @@ export default function RagChatbot() {
   const knowledgeBase = useRef(buildKnowledgeBase());
 
   const quickPrompts = [
+    '🎙️ How does VocalRohith Voice AI work?',
     'What are his top AI projects?',
     'Explain the 5-Agent loop in Agentflow',
     'How does GreenOps compute Carbon Penalty?',
@@ -216,6 +218,20 @@ export default function RagChatbot() {
               </button>
             </div>
           </div>
+
+          {/* Voice Twin Link Banner */}
+          <a
+            href="https://vocalrohithai.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="px-3 py-1.5 bg-gradient-to-r from-purple-950/70 via-slate-900 to-cyan-950/70 border-b border-purple-500/30 flex items-center justify-between text-xs text-purple-300 hover:text-white transition group"
+          >
+            <span className="flex items-center gap-1.5 text-[11px] font-mono">
+              <Mic className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+              <span>Prefer speaking? Try <strong>VocalRohith Voice AI</strong></span>
+            </span>
+            <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-cyan-300" />
+          </a>
 
           {/* Quick Prompt Suggestion Pills */}
           <div className="px-3 py-2 bg-slate-900/40 border-b border-slate-800/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
