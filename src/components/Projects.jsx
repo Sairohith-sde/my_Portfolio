@@ -34,24 +34,28 @@ export default function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="projects" className="bg-[#05070d] border-t border-white/5 py-24 sm:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-[#22d3ee] text-xs font-mono mb-3">
             <Terminal className="w-3.5 h-3.5" />
             <span>FEATURED_WORK</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Engineering Projects & Systems
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Engineering{' '}
+            <span className="font-serif italic font-normal text-[#22d3ee] text-[1.12em]">
+              Projects
+            </span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
-            Production architectures, multi-agent frameworks, and developer utilities built with end-to-end craftsmanship. Click any card for technical details.
+          <p className="text-slate-400 text-sm sm:text-base mt-2.5 max-w-xl">
+            Production architectures, multi-agent frameworks, and developer utilities built end-to-end. Click any card for technical notes.
           </p>
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800 self-start">
+        <div className="flex flex-wrap gap-1.5 bg-[#0a0f1a] p-1.5 rounded-xl border border-white/10 self-start">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -291,6 +295,7 @@ export default function Projects() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 }

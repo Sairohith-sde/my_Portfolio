@@ -109,17 +109,22 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="contact" className="bg-[#05070d] border-t border-white/5 py-24 sm:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
         {/* Left Column: Direct Info */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-[#22d3ee] text-xs font-mono">
             <Mail className="w-3.5 h-3.5" />
             <span>GET_IN_TOUCH</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let's Build Something Great Together
+            Let's Build Something{' '}
+            <span className="font-serif italic font-normal text-[#22d3ee] text-[1.14em]">
+              Great
+            </span>{' '}
+            <span className="text-slate-500">Together</span>
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
@@ -435,6 +440,7 @@ export default function Contact() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
