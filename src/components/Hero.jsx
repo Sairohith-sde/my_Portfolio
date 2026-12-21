@@ -176,17 +176,17 @@ export default function Hero() {
       {/* Glowing curved horizon edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[540px] sm:top-[580px] left-1/2 -translate-x-1/2 w-[1400px] h-[520px] rounded-[100%] border-t border-cyan-400/20 bg-[radial-gradient(ellipse_60%_25%_at_50%_0%,rgba(34,211,238,0.09),transparent_65%)]"
+        className="pointer-events-none absolute top-[450px] sm:top-[485px] left-1/2 -translate-x-1/2 w-[1400px] h-[520px] rounded-[100%] border-t border-cyan-400/20 bg-[radial-gradient(ellipse_60%_25%_at_50%_0%,rgba(34,211,238,0.09),transparent_65%)]"
       />
 
       {/* CENTERED CINEMATIC STAGE */}
-      <div className="relative z-10 pt-28 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+      <div className="relative z-10 pt-24 sm:pt-28 pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
         {/* Presenter Avatar Pill (Sai Rohith's real portrait, seamlessly integrated!) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#0a101d]/90 border border-white/12 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.6)] mb-8"
+          className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#0a101d]/90 border border-white/12 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.6)] mb-5"
         >
           <img
             src="/sai-rohith-portrait.jpg"
