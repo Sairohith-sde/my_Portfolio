@@ -209,11 +209,11 @@ export default function Contact() {
               </div>
 
               {/* Mode Toggle Tabs */}
-              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 self-start sm:self-auto">
+              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => { setActiveTab('compose'); setSubmittedMsg(null); }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer whitespace-nowrap ${
                     activeTab === 'compose'
                       ? 'bg-cyan-500 text-slate-950 shadow'
                       : 'text-slate-400 hover:text-slate-200'
@@ -224,7 +224,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('inbox')}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`relative px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     activeTab === 'inbox'
                       ? 'bg-emerald-500 text-slate-950 shadow'
                       : 'text-slate-400 hover:text-slate-200'
