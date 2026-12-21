@@ -120,8 +120,9 @@ export default function Hero() {
           <p className="font-serif italic text-xl sm:text-2xl text-slate-300 tracking-wide">
             for founders, teams &amp; modern businesses
           </p>
-          <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-black tracking-[-0.04em] leading-[1.0] text-white">
-            AI Agents That{' '}
+          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-black tracking-[-0.04em] leading-[1.03] text-white">
+            AI Agents That
+            <br />
             <span className="bg-gradient-to-b from-[#f9ffb3] via-[#e8ff19] to-[#d4eb00] bg-clip-text text-transparent">
               Run Your Ops.
             </span>
@@ -133,9 +134,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
+          className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto"
         >
-          Replace repetitive manual workflows with autonomous AI agents, voice assistants, and custom apps — shipped from idea to live production.
+          Autonomous AI agents, voice assistants, and custom apps — shipped from idea to live production.
         </motion.p>
 
         {/* Exactly 2 Crisp Focal CTAs */}
