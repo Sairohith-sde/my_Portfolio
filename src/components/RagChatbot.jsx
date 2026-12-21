@@ -43,6 +43,11 @@ export default function RagChatbot() {
       scrollToBottom();
       inputRef.current?.focus();
     }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen) setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, [isOpen, messages, isTyping]);
 
   const handleSendMessage = (textToSend) => {
@@ -97,49 +102,79 @@ export default function RagChatbot() {
     ]);
   };
 
-  // Helper to render basic markdown bold and links safely
-  const formatMessageText = (text) => {
-    const parts = text.split('\n');
-    return parts.map((paragraph, pIdx) => {
-      // Process bold **text**
-      const formattedPara = paragraph.split(/(\*\*.*?\*\*)/g).map((chunk, cIdx) => {
-        if (chunk.startsWith('**') && chunk.endsWith('**')) {
-          return (
-            <strong key={cIdx} className="font-semibold text-cyan-200">
-              {chunk.slice(2, -2)}
-            </strong>
-          );
-        }
-        // Process links [label](url)
-        const linkMatch = chunk.match(/\[(.*?)\]\((.*?)\)/);
-        if (linkMatch) {
-          return (
-            <a
-              key={cIdx}
-              href={linkMatch[2]}
-              target="_blank"
-              rel="noreferrer"
-              className="text-cyan-400 underline hover:text-cyan-300 font-medium inline-flex items-center gap-0.5"
-            >
-              <span>{linkMatch[1]}</span>
-              <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70" />
-            </a>
-          );
-        }
-        // Process code `text`
-        if (chunk.startsWith('`') && chunk.endsWith('`')) {
-          return (
-            <code key={cIdx} className="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-xs border border-slate-700">
-              {chunk.slice(1, -1)}
-            </code>
-          );
-        }
-        return chunk;
-      });
+  // Helper to render inline markdown (bold, italic, links, inline code) safely
+  const renderInlineMarkdown = (text) => {
+    const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`|\*[^*]+\*)/g;
+    const tokens = text.split(tokenRegex);
 
+    return tokens.map((token, idx) => {
+      if (!token) return null;
+      if (token.startsWith('**') && token.endsWith('**')) {
+        return (
+          <strong key={idx} className="font-semibold text-cyan-200">
+            {renderInlineMarkdown(token.slice(2, -2))}
+          </strong>
+        );
+      }
+      const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const isInternal = linkMatch[2].startsWith('#');
+        return (
+          <a
+            key={idx}
+            href={linkMatch[2]}
+            target={isInternal ? '_self' : '_blank'}
+            rel="noreferrer"
+            className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300 font-medium inline-flex items-center gap-0.5"
+          >
+            <span>{linkMatch[1]}</span>
+            {!isInternal && <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70" />}
+          </a>
+        );
+      }
+      if (token.startsWith('`') && token.endsWith('`')) {
+        return (
+          <code key={idx} className="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-[11px] border border-slate-700">
+            {token.slice(1, -1)}
+          </code>
+        );
+      }
+      if (token.startsWith('*') && token.endsWith('*')) {
+        return (
+          <em key={idx} className="italic text-slate-300">
+            {token.slice(1, -1)}
+          </em>
+        );
+      }
+      return <React.Fragment key={idx}>{token}</React.Fragment>;
+    });
+  };
+
+  const formatMessageText = (text) => {
+    const lines = text.split('\n');
+    return lines.map((line, idx) => {
+      const trimmed = line.trim();
+      if (!trimmed) {
+        return <div key={idx} className="h-1.5" />;
+      }
+      if (trimmed.startsWith('### ')) {
+        return (
+          <h4 key={idx} className="text-sm font-bold text-white mt-1 mb-1">
+            {renderInlineMarkdown(trimmed.slice(4))}
+          </h4>
+        );
+      }
+      if (trimmed.startsWith('- ')) {
+        return (
+          <div key={idx} className="flex items-start gap-2 mt-1 pl-1">
+            <span className="text-cyan-400 mt-[2px] text-[10px]">▸</span>
+            <div className="flex-1">{renderInlineMarkdown(trimmed.slice(2))}</div>
+          </div>
+        );
+      }
       return (
-        <p key={pIdx} className={pIdx > 0 ? 'mt-2' : ''}>
-          {formattedPara}
+        <p key={idx} className={idx > 0 ? 'mt-1.5' : ''}>
+          {renderInlineMarkdown(trimmed)}
         </p>
       );
     });

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -8,11 +7,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950/90 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+    <footer className="border-t border-slate-800/80 bg-slate-950/90 backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Brand & Copyright */}
         <div className="flex items-center gap-3 text-left">
-          <span className="w-7 h-7 rounded-lg bg-cyan-500 text-slate-950 font-bold font-mono text-xs flex items-center justify-center font-black">
+          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 font-mono text-xs flex items-center justify-center font-black shadow-sm">
             SR
           </span>
           <div>
@@ -24,15 +23,16 @@ export default function Footer() {
         </div>
 
         {/* Center: Tech note */}
-        <p className="text-xs text-slate-400 font-mono">
+        <p className="text-xs text-slate-400 font-mono text-center">
           Crafted with <span className="text-cyan-400 font-semibold">React 19</span>, <span className="text-teal-400 font-semibold">Tailwind CSS</span> & <span className="text-emerald-400 font-semibold">Vite</span>
         </p>
 
         {/* Back to top button */}
         <button
           onClick={scrollToTop}
-          className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all cursor-pointer"
+          className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 active:scale-95 transition-all cursor-pointer"
           title="Scroll to top"
+          aria-label="Scroll back to top"
         >
           <ArrowUp className="w-4 h-4" />
         </button>

@@ -1,37 +1,41 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Terminal, Mail, Layers, BookOpen, Code2, MapPin, Mic } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Terminal, Mail, Layers, BookOpen, Code2, Mic } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { portfolioData } from '../data/portfolioData';
 
-export default function Hero() {
-  const roles = [
-    'Full-Stack Software Engineer',
-    'Applied AI & LLM Systems Engineer',
-    'Agentic Automations Workflow Builder'
-  ];
+const ROLES = [
+  'Full-Stack Software Engineer',
+  'Applied AI & LLM Systems Engineer',
+  'Agentic Automations Workflow Builder'
+];
 
+export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentRole = roles[roleIndex];
-    const updateSpeed = isDeleting ? 40 : 80;
+    const currentRole = ROLES[roleIndex];
+    let timer;
 
-    const timer = setTimeout(() => {
-      if (!isDeleting && displayText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 1600);
-      } else if (isDeleting && displayText === '') {
+    if (!isDeleting && displayText === currentRole) {
+      timer = setTimeout(() => setIsDeleting(true), 1600);
+    } else if (isDeleting && displayText === '') {
+      timer = setTimeout(() => {
         setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-      } else {
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 250);
+    } else {
+      const updateSpeed = isDeleting ? 40 : 75;
+      timer = setTimeout(() => {
         setDisplayText(
           isDeleting
             ? currentRole.substring(0, displayText.length - 1)
             : currentRole.substring(0, displayText.length + 1)
         );
-      }
-    }, updateSpeed);
+      }, updateSpeed);
+    }
 
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, roleIndex]);
@@ -46,7 +50,12 @@ export default function Hero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center relative z-10">
         
         {/* Left Column: Headline, Bio & CTAs (lg:col-span-7) */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 flex flex-col items-start text-left space-y-6"
+        >
           {/* Status Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-400 text-xs font-mono shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -129,32 +138,44 @@ export default function Hero() {
               <span>LinkedIn</span>
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Editorial Portrait (lg:col-span-5) */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 flex justify-center lg:justify-end relative"
+        >
           {/* Subtle cinematic radial backlighting */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-88 h-72 sm:h-88 bg-gradient-radial from-cyan-500/15 via-blue-700/10 to-transparent rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Integrated Portrait Container */}
-          <div className="relative z-10 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] flex flex-col items-center">
-            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-slate-700/70 ring-1 ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] bg-slate-900">
+          <div className="relative z-10 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] flex flex-col items-center group">
+            <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-cyan-500/25 via-transparent to-emerald-500/20 blur-md opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-slate-700/70 group-hover:border-cyan-400/40 ring-1 ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] bg-slate-900 transition-all duration-500">
               <img
                 src="/sai-rohith-portrait.jpg"
                 alt="Sai Rohith - Software Engineer & Applied AI Developer"
-                className="w-full h-full object-cover object-top select-none pointer-events-none"
+                className="w-full h-full object-cover object-top select-none pointer-events-none group-hover:scale-[1.02] transition-transform duration-500"
               />
               {/* Subtle Edge Integration */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/40 via-transparent to-transparent pointer-events-none" />
               <div className="absolute inset-0 ring-1 ring-inset ring-cyan-400/10 rounded-3xl pointer-events-none" />
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Recruiter 5-Second Snapshot Bento Card */}
-      <div className="mt-14 relative z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-14 relative z-10"
+      >
         <div className="rounded-2xl bg-gradient-to-r from-slate-900/80 via-slate-900/60 to-slate-900/80 border border-slate-800/80 p-6 sm:p-7 backdrop-blur-md text-left hover:border-slate-700 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80 mb-5">
             <div className="flex items-center gap-3">
@@ -222,7 +243,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

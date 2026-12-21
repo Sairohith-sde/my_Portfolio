@@ -1,5 +1,6 @@
 import React from 'react';
-import { GraduationCap, User, MapPin, BookOpen, Layers } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { GraduationCap, User, MapPin, BookOpen } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function About() {
@@ -20,7 +21,14 @@ export default function About() {
       </div>
 
       {/* Academic Background Card */}
-      <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-8 sm:p-10 text-left backdrop-blur-sm">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        data-card="true"
+        className="rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/30 transition-colors p-8 sm:p-10 text-left backdrop-blur-sm"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
@@ -65,7 +73,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
