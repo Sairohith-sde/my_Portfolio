@@ -84,10 +84,30 @@ export default function Contact() {
           Custom AI agents, voice assistants, and full-stack builds for founders & teams — also open to select engineering roles.
         </p>
 
+        {/* 3-Step How We Work Strip */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-left">
+          {[
+            { step: '01', title: 'Quick Scope (15 min)', desc: 'Share the workflow or MVP you want automated.' },
+            { step: '02', title: 'Build & Preview', desc: 'Live demo links shared as milestones ship.' },
+            { step: '03', title: 'Live Handover', desc: 'Deployed, documented, and ready for your team.' },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-2xl bg-[#0a0a0a]/90 border border-white/10 p-4 hover:border-[#e8ff19]/35 transition-colors"
+            >
+              <span className="text-[11px] font-mono font-bold text-[#e8ff19]">
+                {item.step}
+              </span>
+              <p className="text-xs sm:text-sm font-bold text-white mt-1">{item.title}</p>
+              <p className="text-[11px] text-slate-400 leading-relaxed mt-0.5">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Single Sleek Glass Contact Card */}
         <div
           data-card="true"
-          className="mt-10 rounded-3xl bg-[#0b0b0b]/90 border border-white/10 p-6 sm:p-10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md space-y-8"
+          className="mt-6 rounded-3xl bg-[#0b0b0b]/90 border border-white/10 p-6 sm:p-10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md space-y-8"
         >
           {/* Engagement Selector Pills */}
           <div className="space-y-3">
@@ -169,6 +189,11 @@ export default function Contact() {
               <span>or open default mail app</span>
               <ExternalLink className="w-2.5 h-2.5" />
             </a>
+
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 pt-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span>Usually replies within 24 hours</span>
+            </p>
 
             <AnimatePresence>
               {actionNotice && (

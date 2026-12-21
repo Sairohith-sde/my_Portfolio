@@ -203,32 +203,32 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        {/* Monumental Centered Editorial Headline */}
+        {/* Monumental Outcome-Focused Editorial Headline */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-2 max-w-4xl mx-auto"
+          className="space-y-2.5 max-w-4xl mx-auto"
         >
-          <p className="font-serif italic text-xl sm:text-3xl text-slate-300 tracking-wide">
-            autonomous AI systems
+          <p className="font-serif italic text-xl sm:text-2xl text-slate-300 tracking-wide">
+            for founders, teams &amp; modern businesses
           </p>
-          <h1 className="text-5xl sm:text-7xl lg:text-[82px] font-black tracking-[-0.04em] leading-[0.98] text-white">
-            Built to{' '}
+          <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-black tracking-[-0.04em] leading-[1.0] text-white">
+            AI Agents That{' '}
             <span className="bg-gradient-to-b from-[#f9ffb3] via-[#e8ff19] to-[#d4eb00] bg-clip-text text-transparent">
-              Ship.
+              Run Your Ops.
             </span>
           </h1>
         </motion.div>
 
-        {/* Tight 2-line Value Proposition */}
+        {/* Tight Outcome-Driven Value Proposition */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
+          className="mt-5 text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
         >
-          I build multi-agent workflow automations, voice AI assistants, and full-stack products for founders, teams, and modern businesses.
+          Replace repetitive manual workflows with autonomous AI agents, voice assistants, and custom apps — shipped from idea to live production.
         </motion.p>
 
         {/* Exactly 2 Crisp Focal CTAs */}
@@ -258,7 +258,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#0d0d0d]/90 hover:bg-[#e8ff19]/10 text-slate-100 hover:text-white border border-white/12 hover:border-[#e8ff19]/45 transition-all active:scale-[0.98]"
           >
             <Mic className="w-4 h-4 text-[#e8ff19]" />
-            <span>Talk to Voice AI</span>
+            <span>Talk to My AI Twin</span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#e8ff19]/12 text-[#e8ff19] border border-[#e8ff19]/25">
               Live
             </span>

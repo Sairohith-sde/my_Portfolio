@@ -150,7 +150,12 @@ export default function Projects() {
                       <p className="text-xs text-[#e8ff19]/85 font-mono mt-1 mb-3">
                         {project.subtitle}
                       </p>
-                      <p className="text-slate-300 text-sm leading-relaxed mb-6 lg:mb-0">
+                      {project.impact && (
+                        <p className="text-sm font-semibold text-white leading-snug mb-2.5 pl-3 border-l-2 border-[#e8ff19]">
+                          {project.impact}
+                        </p>
+                      )}
+                      <p className="text-slate-400 text-sm leading-relaxed mb-6 lg:mb-0">
                         {project.description}
                       </p>
                     </div>
@@ -226,9 +231,15 @@ export default function Projects() {
               <h3 id="project-modal-title" className="text-2xl sm:text-3xl font-extrabold text-white pr-8">
                 {selectedProject.title}
               </h3>
-              <p className="text-xs sm:text-sm font-mono text-[#e8ff19]/90 mt-1 mb-5">
+              <p className="text-xs sm:text-sm font-mono text-[#e8ff19]/90 mt-1 mb-4">
                 {selectedProject.subtitle}
               </p>
+
+              {selectedProject.impact && (
+                <p className="text-sm sm:text-base font-semibold text-white leading-snug mb-4 pl-3.5 border-l-2 border-[#e8ff19]">
+                  {selectedProject.impact}
+                </p>
+              )}
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed mb-6">
                 <p>{selectedProject.description}</p>

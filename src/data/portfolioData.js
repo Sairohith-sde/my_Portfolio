@@ -32,6 +32,7 @@ export const portfolioData = {
       "title": "VocalRohith AI",
       "category": "ai",
       "subtitle": "Interactive AI Voice Digital Twin & Knowledge Agent",
+      "impact": "Answers visitor & client questions live by voice in under 400ms — no typing needed.",
       "description": "Low-latency voice-first AI digital twin engineered with a WhisperFlow-style audio pipeline, Bi-Gram RAG vector retrieval, Gemini multi-turn reasoning, and Microsoft Edge Neural Text-to-Speech.",
       "longDescription": "Engineered an end-to-end voice AI assistant featuring browser hardware DSP noise suppression, intelligent disfluency and filler-word stripping, animated HTML5 canvas equalizer waveform, barge-in interruption, and in-memory serverless audio streaming.",
       "tags": [
@@ -67,6 +68,7 @@ export const portfolioData = {
       "title": "Agentflow AI",
       "category": "ai",
       "subtitle": "Autonomous Multi-Agent Automation Platform",
+      "impact": "Replaces manual Gmail, Slack & Sheets ops with self-healing autonomous AI workflows.",
       "description": "Distributed AI workflow automation platform featuring an interactive React Flow visual canvas, 3-tier natural language prompt synthesizer, AES-256 encrypted credential vault, and an autonomous 5-Agent cooperative execution and self-healing engine.",
       "longDescription": "Architected a 5-agent cooperative loop where workflows are dynamically planned, generated, schema-validated, executed, and monitored with automatic self-healing routines. Features OAuth integrations (Gmail, Slack, Discord, Google Sheets) and real-time step streaming over WebSockets.",
       "tags": [
@@ -103,6 +105,7 @@ export const portfolioData = {
       "title": "GreenOps Code Auditor",
       "category": "ai",
       "subtitle": "AI-Powered Algorithmic Efficiency Analyzer",
+      "impact": "Catches slow, CPU-wasting loops before deployment and suggests faster refactors automatically.",
       "description": "Static code analysis platform that deterministically parses source code (Python, Java, C, C++), computes Big O time complexity, and assigns a Carbon Penalty Score to refactor CPU-wasting loops before cloud deployment.",
       "longDescription": "Built for the Idea2Impact 2026 hackathon. Integrates FastAPI with Gemini 2.5 Flash API via strict Pydantic JSON schema validation to evaluate algorithmic complexity, compute CPU thermal waste, and automatically refactor brute-force algorithms.",
       "tags": [
@@ -137,6 +140,7 @@ export const portfolioData = {
       "title": "Sahayak AI",
       "category": "fullstack",
       "subtitle": "NHM Clinical Decision-Support & Auto-Reporting Portal",
+      "impact": "Turns frontline voice field notes into structured medical reports — even offline.",
       "description": "Enterprise-grade clinical decision-support system built in compliance with India National Health Mission (NHM 2026). Converts voice-recorded field observations into structured, non-prescriptive medical reports with real-time SSE escalation tracing.",
       "longDescription": "Tailored for rural frontline health workers (ASHA/ANM) and PHC Medical Officers. Features a dual-engine AI pipeline using cloud Gemini API for primary inference and local Ollama LLM fallback for low-connectivity rural health centers, with JWT role-based access.",
       "tags": [
@@ -173,6 +177,7 @@ export const portfolioData = {
       "title": "StudentPaste",
       "category": "tools",
       "subtitle": "Cross-Device Clipboard & Keystroke Automator",
+      "impact": "Syncs snippets from phone to desktop and types them hands-free inside locked-down IDEs.",
       "description": "A lightweight, cross-device utility that instantly synchronizes text and code snippets from mobile to desktop, typing them hands-free with real OS hardware keystroke simulation.",
       "longDescription": "Engineered to bypass restrictive lab environments and auto-formatting blocks. Features microsecond delay tuning, an anti-indentation shield to neutralize aggressive IDE auto-indentation, and native Windows / macOS executable runners.",
       "tags": [
