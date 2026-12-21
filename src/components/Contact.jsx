@@ -58,7 +58,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[#05070d] border-t border-white/5 py-24 sm:py-28">
+    <section id="contact" className="bg-[#050505] border-t border-white/5 py-24 sm:py-28">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export default function Contact() {
         className="max-w-3xl mx-auto px-4 sm:px-6 text-center"
       >
         {/* Minimal Eyebrow */}
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#22d3ee] mb-4">
+        <p className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#e8ff19] mb-4">
           <Sparkles className="w-3.5 h-3.5" />
           <span>START_A_PROJECT</span>
         </p>
@@ -75,7 +75,7 @@ export default function Contact() {
         {/* Editorial Headline */}
         <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
           Let's automate your{' '}
-          <span className="font-serif italic font-normal text-[#22d3ee] text-[1.12em]">
+          <span className="font-serif italic font-normal text-[#e8ff19] text-[1.12em]">
             next big workflow.
           </span>
         </h2>
@@ -87,7 +87,7 @@ export default function Contact() {
         {/* Single Sleek Glass Contact Card */}
         <div
           data-card="true"
-          className="mt-10 rounded-3xl bg-[#0a0f1a]/90 border border-white/10 p-6 sm:p-10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md space-y-8"
+          className="mt-10 rounded-3xl bg-[#0b0b0b]/90 border border-white/10 p-6 sm:p-10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md space-y-8"
         >
           {/* Engagement Selector Pills */}
           <div className="space-y-3">
@@ -105,7 +105,7 @@ export default function Contact() {
                     onClick={() => setSelected(opt)}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                       active
-                        ? 'bg-cyan-400/15 text-[#22d3ee] border-cyan-400/50 shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+                        ? 'bg-[#e8ff19]/15 text-[#e8ff19] border-[#e8ff19]/50 shadow-[0_0_20px_rgba(232,255,25,0.12)]'
                         : 'bg-white/[0.03] text-slate-400 border-white/10 hover:text-white hover:border-white/25'
                     }`}
                   >
@@ -118,15 +118,15 @@ export default function Contact() {
           </div>
 
           {/* Direct Email Copy Strip */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#05070d]/90 border border-white/10 max-w-lg mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#050505]/90 border border-white/10 max-w-lg mx-auto">
             <a
               href={gmailUrl}
               target="_blank"
               rel="noreferrer"
               onClick={handleSendEmailClick}
-              className="flex items-center gap-2.5 text-sm sm:text-base font-mono font-semibold text-white hover:text-[#22d3ee] transition-colors truncate"
+              className="flex items-center gap-2.5 text-sm sm:text-base font-mono font-semibold text-white hover:text-[#e8ff19] transition-colors truncate"
             >
-              <Mail className="w-4 h-4 text-[#22d3ee] shrink-0" />
+              <Mail className="w-4 h-4 text-[#e8ff19] shrink-0" />
               <span className="truncate">{email}</span>
             </a>
             <button
@@ -155,7 +155,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               onClick={handleSendEmailClick}
-              variant="cyan"
+              variant="accent"
               className="px-8 py-3.5"
             >
               <span>Send Email</span>
@@ -164,7 +164,7 @@ export default function Contact() {
 
             <a
               href={mailtoUrl}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-[#f4ff80] transition-colors"
             >
               <span>or open default mail app</span>
               <ExternalLink className="w-2.5 h-2.5" />
@@ -190,7 +190,7 @@ export default function Contact() {
               href={portfolioData.personal.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#22d3ee] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#e8ff19] transition-colors"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -199,7 +199,7 @@ export default function Contact() {
               href={portfolioData.personal.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#22d3ee] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#e8ff19] transition-colors"
             >
               <LinkedinIcon className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
@@ -208,9 +208,9 @@ export default function Contact() {
               href="https://vocalrohithai.vercel.app/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#22d3ee] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#e8ff19] transition-colors"
             >
-              <Mic className="w-3.5 h-3.5 text-[#22d3ee]" />
+              <Mic className="w-3.5 h-3.5 text-[#e8ff19]" />
               <span>VocalRohith AI</span>
             </a>
           </div>

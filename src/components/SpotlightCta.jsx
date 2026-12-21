@@ -10,15 +10,15 @@ export default function SpotlightCta() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#05070d] border-t border-white/5 py-28 sm:py-36">
+    <section className="relative overflow-hidden bg-[#050505] border-t border-white/5 py-28 sm:py-36">
       {/* Overhead Volumetric Spotlight Beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[380px] bg-[conic-gradient(from_180deg_at_50%_0%,transparent_138deg,rgba(34,211,238,0.16)_170deg,rgba(224,242,254,0.22)_180deg,rgba(34,211,238,0.16)_190deg,transparent_222deg)] blur-xl"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[380px] bg-[conic-gradient(from_180deg_at_50%_0%,transparent_138deg,rgba(232,255,25,0.16)_170deg,rgba(255,255,255,0.16)_180deg,rgba(232,255,25,0.16)_190deg,transparent_222deg)] blur-xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[620px] h-[180px] bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(34,211,238,0.14),transparent_70%)]"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[620px] h-[180px] bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(232,255,25,0.14),transparent_70%)]"
       />
 
       <motion.div
@@ -30,7 +30,7 @@ export default function SpotlightCta() {
       >
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-[1.08]">
           <span className="text-white block">Have a Workflow to Automate?</span>
-          <span className="text-[#22d3ee] block mt-1">Let's Build It.</span>
+          <span className="text-[#e8ff19] block mt-1">Let's Build It.</span>
         </h2>
 
         <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">

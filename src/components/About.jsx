@@ -9,12 +9,12 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-left mb-12">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#22d3ee] mb-3">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#e8ff19] mb-3">
             ABOUT_ME
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
             <span className="text-white">Meet the </span>
-            <span className="font-serif italic font-normal text-[#22d3ee] text-[1.12em]">
+            <span className="font-serif italic font-normal text-[#e8ff19] text-[1.12em]">
               Builder
             </span>
           </h2>
@@ -27,18 +27,18 @@ export default function About() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           data-card="true"
-          className="rounded-2xl bg-[#0a0f1a]/85 border border-white/10 hover:border-cyan-400/35 transition-colors p-6 sm:p-10 text-left backdrop-blur-sm"
+          className="rounded-2xl bg-[#0b0b0b]/85 border border-white/10 hover:border-[#e8ff19]/35 transition-colors p-6 sm:p-10 text-left backdrop-blur-sm"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Portrait Column */}
             <div className="md:col-span-3 flex justify-center md:justify-start">
-              <div className="relative w-44 sm:w-48 aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#05070d] shadow-[0_18px_45px_rgba(0,0,0,0.75)]">
+              <div className="relative w-44 sm:w-48 aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#050505] shadow-[0_18px_45px_rgba(0,0,0,0.75)]">
                 <img
                   src="/sai-rohith-portrait.jpg"
                   alt="Sai Rohith"
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05070d]/45 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
 
@@ -49,12 +49,12 @@ export default function About() {
                   <h3 className="text-xl sm:text-2xl font-bold text-white">
                     {portfolioData.personal.fullName}
                   </h3>
-                  <p className="text-xs font-mono text-[#22d3ee] mt-0.5 flex items-center gap-1.5">
+                  <p className="text-xs font-mono text-[#e8ff19] mt-0.5 flex items-center gap-1.5">
                     <GraduationCap className="w-3.5 h-3.5" />
                     <span>{portfolioData.education.degree}</span>
                   </p>
                 </div>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-[#e8ff19]/10 text-[#f4ff80] border border-[#e8ff19]/20">
                   {portfolioData.education.duration}
                 </span>
               </div>
@@ -64,13 +64,13 @@ export default function About() {
               </p>
 
               <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                <MapPin className="w-3.5 h-3.5 text-[#22d3ee]" />
+                <MapPin className="w-3.5 h-3.5 text-[#e8ff19]" />
                 <span>{portfolioData.education.institution} · {portfolioData.education.location}</span>
               </div>
 
               <div className="pt-4 border-t border-white/8">
                 <p className="text-[11px] font-mono text-slate-500 mb-3 uppercase tracking-wider flex items-center gap-2">
-                  <BookOpen className="w-3.5 h-3.5 text-[#22d3ee]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#e8ff19]" />
                   <span>Core Coursework</span>
                 </p>
                 <div className="flex flex-wrap gap-2">

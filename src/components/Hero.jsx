@@ -22,7 +22,7 @@ function MiniVisual({ id }) {
   if (id === 'vocalrohith') {
     const bars = [26, 52, 82, 46, 94, 62, 34, 78, 56, 40, 88, 48, 30];
     return (
-      <div className="h-24 w-full flex items-center justify-center gap-1 px-4 rounded-xl bg-[#04070e] border border-white/5 overflow-hidden">
+      <div className="h-24 w-full flex items-center justify-center gap-1 px-4 rounded-xl bg-[#050505] border border-white/5 overflow-hidden">
         {bars.map((h, i) => (
           <motion.span
             key={i}
@@ -33,7 +33,7 @@ function MiniVisual({ id }) {
               ease: 'easeInOut',
               delay: i * 0.08,
             }}
-            className="w-1.5 rounded-full bg-gradient-to-t from-cyan-500/40 via-[#22d3ee] to-cyan-100"
+            className="w-1.5 rounded-full bg-gradient-to-t from-[#e8ff19]/30 via-[#e8ff19] to-white"
             style={{ height: `${h}%` }}
           />
         ))}
@@ -43,23 +43,23 @@ function MiniVisual({ id }) {
 
   if (id === 'agentflow') {
     return (
-      <div className="h-24 w-full relative flex items-center justify-between px-4 rounded-xl bg-[#04070e] border border-white/5 overflow-hidden">
+      <div className="h-24 w-full relative flex items-center justify-between px-4 rounded-xl bg-[#050505] border border-white/5 overflow-hidden">
         <div className="absolute inset-0 bg-dot-grid opacity-30" />
         <svg viewBox="0 0 220 70" className="absolute inset-0 w-full h-full" aria-hidden="true">
-          <path d="M 38 35 C 72 35, 72 16, 110 16" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-          <path d="M 38 35 C 72 35, 72 54, 110 54" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-          <path d="M 110 16 C 148 16, 148 35, 182 35" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-          <path d="M 110 54 C 148 54, 148 35, 182 35" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+          <path d="M 38 35 C 72 35, 72 16, 110 16" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
+          <path d="M 38 35 C 72 35, 72 54, 110 54" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
+          <path d="M 110 16 C 148 16, 148 35, 182 35" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
+          <path d="M 110 54 C 148 54, 148 35, 182 35" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
         </svg>
         <div className="relative z-10 w-6 h-6 rounded-md bg-white/5 border border-white/15 flex items-center justify-center">
-          <span className="w-2 h-2 rounded-full bg-[#22d3ee]" />
+          <span className="w-2 h-2 rounded-full bg-[#e8ff19]" />
         </div>
         <div className="relative z-10 flex flex-col gap-3">
-          <div className="px-2 py-0.5 rounded bg-cyan-400/12 border border-cyan-400/35 text-[8px] font-mono text-cyan-200">PLAN</div>
-          <div className="px-2 py-0.5 rounded bg-cyan-400/12 border border-cyan-400/35 text-[8px] font-mono text-cyan-200">HEAL</div>
+          <div className="px-2 py-0.5 rounded bg-[#e8ff19]/12 border border-[#e8ff19]/35 text-[8px] font-mono text-[#f9ffb3]">PLAN</div>
+          <div className="px-2 py-0.5 rounded bg-[#e8ff19]/12 border border-[#e8ff19]/35 text-[8px] font-mono text-[#f9ffb3]">HEAL</div>
         </div>
-        <div className="relative z-10 w-6 h-6 rounded-md bg-[#22d3ee]/20 border border-cyan-400/50 flex items-center justify-center">
-          <Workflow className="w-3 h-3 text-[#22d3ee]" />
+        <div className="relative z-10 w-6 h-6 rounded-md bg-[#e8ff19]/20 border border-[#e8ff19]/50 flex items-center justify-center">
+          <Workflow className="w-3 h-3 text-[#e8ff19]" />
         </div>
       </div>
     );
@@ -68,11 +68,11 @@ function MiniVisual({ id }) {
   if (id === 'greenops') {
     const metrics = [
       { label: 'O(n²)', w: '88%', color: 'bg-slate-600' },
-      { label: 'O(n log n)', w: '42%', color: 'bg-cyan-400/80' },
-      { label: 'O(n)', w: '24%', color: 'bg-[#22d3ee]' },
+      { label: 'O(n log n)', w: '42%', color: 'bg-[#e8ff19]/80' },
+      { label: 'O(n)', w: '24%', color: 'bg-[#e8ff19]' },
     ];
     return (
-      <div className="h-24 w-full flex flex-col justify-center gap-2 px-4 rounded-xl bg-[#04070e] border border-white/5">
+      <div className="h-24 w-full flex flex-col justify-center gap-2 px-4 rounded-xl bg-[#050505] border border-white/5">
         {metrics.map((m) => (
           <div key={m.label} className="flex items-center gap-2">
             <span className="text-[9px] font-mono text-slate-400 w-14 text-left shrink-0">{m.label}</span>
@@ -87,30 +87,30 @@ function MiniVisual({ id }) {
 
   if (id === 'sahayak') {
     return (
-      <div className="h-24 w-full flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#04070e] border border-white/5">
+      <div className="h-24 w-full flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#050505] border border-white/5">
         <div className="px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-center">
-          <Sparkles className="w-3.5 h-3.5 text-[#22d3ee] mx-auto mb-1" />
+          <Sparkles className="w-3.5 h-3.5 text-[#e8ff19] mx-auto mb-1" />
           <p className="text-[8px] font-mono text-slate-300">Gemini Cloud</p>
         </div>
-        <span className="text-[10px] font-mono text-cyan-400/70">⇄</span>
-        <div className="px-2.5 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/30 text-center">
-          <Cpu className="w-3.5 h-3.5 text-[#22d3ee] mx-auto mb-1" />
-          <p className="text-[8px] font-mono text-cyan-200">Ollama Local</p>
+        <span className="text-[10px] font-mono text-[#e8ff19]/70">⇄</span>
+        <div className="px-2.5 py-2 rounded-lg bg-[#e8ff19]/10 border border-[#e8ff19]/30 text-center">
+          <Cpu className="w-3.5 h-3.5 text-[#e8ff19] mx-auto mb-1" />
+          <p className="text-[8px] font-mono text-[#f9ffb3]">Ollama Local</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-24 w-full flex flex-col justify-center gap-1.5 px-4 rounded-xl bg-[#04070e] border border-white/5 text-left font-mono">
+    <div className="h-24 w-full flex flex-col justify-center gap-1.5 px-4 rounded-xl bg-[#050505] border border-white/5 text-left font-mono">
       <div className="flex items-center gap-1.5 mb-0.5">
         <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
         <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-        <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19]" />
         <span className="text-[8px] text-slate-500 ml-1">sync.ts</span>
       </div>
-      <p className="text-[9px] text-slate-400"><span className="text-[#22d3ee]">const</span> bridge = sync.connect();</p>
-      <p className="text-[9px] text-slate-300">bridge.<span className="text-cyan-300">type</span>(clipboard);</p>
+      <p className="text-[9px] text-slate-400"><span className="text-[#e8ff19]">const</span> bridge = sync.connect();</p>
+      <p className="text-[9px] text-slate-300">bridge.<span className="text-[#f4ff80]">type</span>(clipboard);</p>
     </div>
   );
 }
@@ -162,11 +162,11 @@ const HERO_METRICS = [
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-[#03050a]">
+    <section id="hero" className="relative overflow-hidden bg-[#000000]">
       {/* Atmospheric Horizon Arc & Volumetric Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-5%,rgba(34,211,238,0.22),transparent_62%),radial-gradient(ellipse_55%_40%_at_50%_42%,rgba(6,78,118,0.26),transparent_68%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-5%,rgba(232,255,25,0.22),transparent_62%),radial-gradient(ellipse_55%_40%_at_50%_42%,rgba(255,255,255,0.05),transparent_68%)]"
       />
       <div
         aria-hidden="true"
@@ -176,7 +176,7 @@ export default function Hero() {
       {/* Glowing curved horizon edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[450px] sm:top-[485px] left-1/2 -translate-x-1/2 w-[1400px] h-[520px] rounded-[100%] border-t border-cyan-400/20 bg-[radial-gradient(ellipse_60%_25%_at_50%_0%,rgba(34,211,238,0.09),transparent_65%)]"
+        className="pointer-events-none absolute top-[450px] sm:top-[485px] left-1/2 -translate-x-1/2 w-[1400px] h-[520px] rounded-[100%] border-t border-[#e8ff19]/20 bg-[radial-gradient(ellipse_60%_25%_at_50%_0%,rgba(232,255,25,0.09),transparent_65%)]"
       />
 
       {/* CENTERED CINEMATIC STAGE */}
@@ -186,12 +186,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#0a101d]/90 border border-white/12 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.6)] mb-5"
+          className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#0d0d0d]/90 border border-white/12 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.6)] mb-5"
         >
           <img
             src="/sai-rohith-portrait.jpg"
             alt="Sai Rohith"
-            className="w-7 h-7 rounded-full object-cover object-top ring-1 ring-cyan-400/40"
+            className="w-7 h-7 rounded-full object-cover object-top ring-1 ring-[#e8ff19]/50"
           />
           <span className="text-xs font-medium text-slate-200">
             Sai Rohith
@@ -215,7 +215,7 @@ export default function Hero() {
           </p>
           <h1 className="text-5xl sm:text-7xl lg:text-[82px] font-black tracking-[-0.04em] leading-[0.98] text-white">
             Built to{' '}
-            <span className="bg-gradient-to-b from-[#a5f3fc] via-[#22d3ee] to-cyan-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-b from-[#f9ffb3] via-[#e8ff19] to-[#d4eb00] bg-clip-text text-transparent">
               Ship.
             </span>
           </h1>
@@ -244,7 +244,7 @@ export default function Hero() {
               e.preventDefault();
               document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            variant="cyan"
+            variant="accent"
             className="px-7 py-3.5"
           >
             <span>Start a Project</span>
@@ -255,11 +255,11 @@ export default function Hero() {
             href="https://vocalrohithai.vercel.app/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#0a101d]/90 hover:bg-cyan-400/10 text-slate-100 hover:text-white border border-white/12 hover:border-cyan-400/45 transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#0d0d0d]/90 hover:bg-[#e8ff19]/10 text-slate-100 hover:text-white border border-white/12 hover:border-[#e8ff19]/45 transition-all active:scale-[0.98]"
           >
-            <Mic className="w-4 h-4 text-[#22d3ee]" />
+            <Mic className="w-4 h-4 text-[#e8ff19]" />
             <span>Talk to Voice AI</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-400/12 text-[#22d3ee] border border-cyan-400/25">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#e8ff19]/12 text-[#e8ff19] border border-[#e8ff19]/25">
               Live
             </span>
           </a>
@@ -282,12 +282,12 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 data-card="true"
-                className="group w-[260px] sm:w-[290px] shrink-0 rounded-2xl bg-[#090e1a]/92 border border-white/10 hover:border-cyan-400/45 p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] text-left"
+                className="group w-[260px] sm:w-[290px] shrink-0 rounded-2xl bg-[#0b0b0b]/92 border border-white/10 hover:border-[#e8ff19]/45 p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] text-left"
               >
                 <MiniVisual id={item.id} />
                 <div className="mt-3 px-1 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-white group-hover:text-[#22d3ee] transition-colors truncate">
+                    <p className="text-sm font-bold text-white group-hover:text-[#e8ff19] transition-colors truncate">
                       {item.title}
                     </p>
                     <p className="text-[11px] font-mono text-slate-400 truncate">{item.meta}</p>
@@ -296,7 +296,7 @@ export default function Hero() {
                     <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] text-slate-300 border border-white/10">
                       {item.badge}
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#22d3ee] transition-colors" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#e8ff19] transition-colors" />
                   </div>
                 </div>
               </a>
@@ -306,7 +306,7 @@ export default function Hero() {
       </motion.div>
 
       {/* CLEAN SINGLE-ROW METRICS BAR */}
-      <div className="relative z-10 border-y border-white/8 bg-[#05080f]/75 backdrop-blur-sm">
+      <div className="relative z-10 border-y border-white/8 bg-[#060606]/75 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {HERO_METRICS.map((m) => (
             <div key={m.label}>
@@ -350,9 +350,9 @@ export default function Hero() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 data-card="true"
-                className="rounded-2xl bg-[#0a0f1a]/80 border border-white/10 hover:border-cyan-400/35 p-6 transition-colors"
+                className="rounded-2xl bg-[#0b0b0b]/80 border border-white/10 hover:border-[#e8ff19]/35 p-6 transition-colors"
               >
-                <div className="w-9 h-9 rounded-xl bg-cyan-400/10 border border-cyan-400/20 text-[#22d3ee] flex items-center justify-center mb-4">
+                <div className="w-9 h-9 rounded-xl bg-[#e8ff19]/10 border border-[#e8ff19]/20 text-[#e8ff19] flex items-center justify-center mb-4">
                   <Icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-sm font-bold text-white mb-1.5">{pillar.title}</h3>

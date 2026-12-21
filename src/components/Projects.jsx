@@ -34,18 +34,18 @@ export default function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="bg-[#05070d] border-t border-white/5 py-24 sm:py-28">
+    <section id="projects" className="bg-[#050505] border-t border-white/5 py-24 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-[#22d3ee] text-xs font-mono mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e8ff19]/10 border border-[#e8ff19]/20 text-[#e8ff19] text-xs font-mono mb-3">
             <Terminal className="w-3.5 h-3.5" />
             <span>FEATURED_WORK</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Engineering{' '}
-            <span className="font-serif italic font-normal text-[#22d3ee] text-[1.12em]">
+            <span className="font-serif italic font-normal text-[#e8ff19] text-[1.12em]">
               Projects
             </span>
           </h2>
@@ -55,22 +55,22 @@ export default function Projects() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 bg-[#0a0f1a] p-1.5 rounded-xl border border-white/10 self-start">
+        <div className="flex flex-wrap gap-1.5 bg-[#0b0b0b] p-1.5 rounded-xl border border-white/10 self-start">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setFilter(cat.id)}
               className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 filter === cat.id
-                  ? 'text-slate-950 font-semibold'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/70'
+                  ? 'text-black font-semibold'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.07]/70'
               }`}
             >
               {filter === cat.id && (
                 <motion.span
                   layoutId="activeProjectFilter"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-cyan-400 shadow-sm"
+                  className="absolute inset-0 rounded-lg bg-[#e8ff19] shadow-sm"
                 />
               )}
               <span className="relative z-10">{cat.label}</span>
@@ -95,21 +95,21 @@ export default function Projects() {
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.2) }}
                 data-card="true"
                 onClick={() => setSelectedProject(project)}
-                className={`group relative overflow-hidden rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/45 p-7 flex flex-col justify-between transition-colors duration-300 hover:shadow-xl hover:shadow-cyan-950/25 backdrop-blur-sm cursor-pointer ${
+                className={`group relative overflow-hidden rounded-2xl bg-[#0c0c0c]/85 border border-white/10 hover:border-[#e8ff19]/45 p-7 flex flex-col justify-between transition-colors duration-300 hover:shadow-xl hover:shadow-black/50 backdrop-blur-sm cursor-pointer ${
                   isFlagship ? 'md:col-span-2 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90' : ''
                 }`}
               >
                 {/* Soft Top Accent Gradient */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-br ${project.accent || 'from-cyan-500/15 to-blue-600/15'} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                  className={`pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-br ${project.accent || 'from-[#e8ff19]/12 to-white/5'} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                 />
 
                 <div className="relative z-10">
                   {/* Top Row: Badge & Links */}
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-                      {isFlagship && <Sparkles className="w-3 h-3 text-cyan-300" />}
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[#e8ff19]/10 text-[#f4ff80] border border-[#e8ff19]/20">
+                      {isFlagship && <Sparkles className="w-3 h-3 text-[#f4ff80]" />}
                       <span>{project.badge}</span>
                     </span>
 
@@ -119,7 +119,7 @@ export default function Projects() {
                           href={project.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-white/5"
+                          className="p-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] text-slate-300 hover:text-white transition-colors border border-white/5"
                           title="View Source Code on GitHub"
                           aria-label={`${project.title} GitHub repository`}
                         >
@@ -131,7 +131,7 @@ export default function Projects() {
                           href={project.liveDemo}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 hover:text-cyan-200 transition-colors border border-cyan-500/30"
+                          className="p-2 rounded-lg bg-[#e8ff19]/10 hover:bg-[#e8ff19]/20 text-[#f4ff80] hover:text-[#f9ffb3] transition-colors border border-[#e8ff19]/30"
                           title="Open Live Deployment"
                           aria-label={`Open ${project.title} live demo`}
                         >
@@ -144,10 +144,10 @@ export default function Projects() {
                   {/* Content layout (horizontal split for flagship on desktop) */}
                   <div className={isFlagship ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center' : ''}>
                     <div className={isFlagship ? 'lg:col-span-7' : ''}>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#f4ff80] transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-cyan-400/85 font-mono mt-1 mb-3">
+                      <p className="text-xs text-[#e8ff19]/85 font-mono mt-1 mb-3">
                         {project.subtitle}
                       </p>
                       <p className="text-slate-300 text-sm leading-relaxed mb-6 lg:mb-0">
@@ -156,7 +156,7 @@ export default function Projects() {
                     </div>
 
                     {/* Architecture Metrics Grid */}
-                    <div className={`${isFlagship ? 'lg:col-span-5' : ''} grid grid-cols-1 sm:grid-cols-3 ${isFlagship ? 'lg:grid-cols-1' : ''} gap-2.5 p-3.5 rounded-xl bg-slate-950/65 border border-slate-800/80 mb-6 ${isFlagship ? 'lg:mb-0' : ''}`}>
+                    <div className={`${isFlagship ? 'lg:col-span-5' : ''} grid grid-cols-1 sm:grid-cols-3 ${isFlagship ? 'lg:grid-cols-1' : ''} gap-2.5 p-3.5 rounded-xl bg-black/70 border border-white/10 mb-6 ${isFlagship ? 'lg:mb-0' : ''}`}>
                       {project.metrics.map((m, mIdx) => (
                         <div key={mIdx} className="text-left">
                           <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wide">{m.label}</p>
@@ -168,18 +168,18 @@ export default function Projects() {
                 </div>
 
                 {/* Bottom Row: Tech Stack Tags + Details Hint */}
-                <div className="relative z-10 pt-4 mt-5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-3">
+                <div className="relative z-10 pt-4 mt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.06] text-slate-300 border border-white/12"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 group-hover:text-cyan-300 transition-colors shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 group-hover:text-[#f4ff80] transition-colors shrink-0">
                     <Maximize2 className="w-3 h-3" />
                     <span>Details</span>
                   </span>
@@ -198,7 +198,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -209,32 +209,32 @@ export default function Projects() {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-slate-900 border border-cyan-500/30 p-6 sm:p-8 shadow-2xl shadow-cyan-950/40 text-left"
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0c0c0c] border border-[#e8ff19]/30 p-6 sm:p-8 shadow-2xl shadow-black/70 text-left"
             >
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] text-slate-300 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 mb-4">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#e8ff19]/10 text-[#f4ff80] border border-[#e8ff19]/20 mb-4">
                 {selectedProject.badge}
               </span>
 
               <h3 id="project-modal-title" className="text-2xl sm:text-3xl font-extrabold text-white pr-8">
                 {selectedProject.title}
               </h3>
-              <p className="text-xs sm:text-sm font-mono text-cyan-400/90 mt-1 mb-5">
+              <p className="text-xs sm:text-sm font-mono text-[#e8ff19]/90 mt-1 mb-5">
                 {selectedProject.subtitle}
               </p>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed mb-6">
                 <p>{selectedProject.description}</p>
                 {selectedProject.longDescription && (
-                  <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <p className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider mb-1.5">
+                  <div className="p-4 rounded-xl bg-black/75 border border-white/10">
+                    <p className="text-[11px] font-mono text-[#e8ff19] uppercase tracking-wider mb-1.5">
                       Architecture & Engineering Notes
                     </p>
                     <p className="text-slate-200">{selectedProject.longDescription}</p>
@@ -244,7 +244,7 @@ export default function Projects() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 {selectedProject.metrics.map((m, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div key={i} className="p-3 rounded-xl bg-black/65 border border-white/10">
                     <p className="text-[10px] font-mono text-slate-400 uppercase">{m.label}</p>
                     <p className="text-xs font-semibold text-white mt-1 leading-snug">{m.value}</p>
                   </div>
@@ -259,7 +259,7 @@ export default function Projects() {
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-200 border border-slate-700"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.07] text-slate-200 border border-white/15"
                     >
                       {tag}
                     </span>
@@ -267,13 +267,13 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-800">
+              <div className="flex flex-wrap gap-3 pt-4 border-t border-white/10">
                 {selectedProject.liveDemo && (
                   <a
                     href={selectedProject.liveDemo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors shadow-lg shadow-cyan-500/20"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#e8ff19] hover:bg-[#e8ff19] text-black transition-colors shadow-lg shadow-[#e8ff19]/20"
                   >
                     <span>Open Live Demo</span>
                     <ExternalLink className="w-4 h-4" />
@@ -284,7 +284,7 @@ export default function Projects() {
                     href={selectedProject.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.07] hover:bg-white/[0.14] text-slate-100 border border-white/15 transition-colors"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>View Source Code</span>

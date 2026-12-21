@@ -117,22 +117,22 @@ export default function CustomCursor() {
         return {
           width: 52,
           height: 52,
-          backgroundColor: 'rgba(6, 182, 212, 0.16)',
-          borderColor: 'rgba(34, 211, 238, 0.9)',
+          backgroundColor: 'rgba(232, 255, 25, 0.16)',
+          borderColor: 'rgba(232, 255, 25, 0.9)',
           borderWidth: '1.5px',
           scale: isClicking ? 0.85 : 1.15,
-          boxShadow: '0 0 25px rgba(6, 182, 212, 0.45)',
+          boxShadow: '0 0 25px rgba(232, 255, 25, 0.45)',
           opacity: isVisible ? 1 : 0
         };
       case 'card':
         return {
           width: 46,
           height: 46,
-          backgroundColor: 'rgba(59, 130, 246, 0.12)',
-          borderColor: 'rgba(96, 165, 250, 0.65)',
+          backgroundColor: 'rgba(255, 255, 255, 0.12)',
+          borderColor: 'rgba(255, 255, 255, 0.65)',
           borderWidth: '1px',
           scale: isClicking ? 0.85 : 1,
-          boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)',
+          boxShadow: '0 0 20px rgba(255, 255, 255, 0.3)',
           opacity: isVisible ? 1 : 0
         };
       case 'text':
@@ -140,8 +140,8 @@ export default function CustomCursor() {
           width: 24,
           height: 32,
           borderRadius: '4px',
-          backgroundColor: 'rgba(6, 182, 212, 0.08)',
-          borderColor: 'rgba(34, 211, 238, 0.7)',
+          backgroundColor: 'rgba(232, 255, 25, 0.08)',
+          borderColor: 'rgba(232, 255, 25, 0.7)',
           borderWidth: '1.5px',
           scale: 1,
           boxShadow: 'none',
@@ -158,11 +158,11 @@ export default function CustomCursor() {
         return {
           width: 34,
           height: 34,
-          backgroundColor: 'rgba(6, 182, 212, 0.04)',
-          borderColor: 'rgba(34, 211, 238, 0.45)',
+          backgroundColor: 'rgba(232, 255, 25, 0.04)',
+          borderColor: 'rgba(232, 255, 25, 0.45)',
           borderWidth: '1px',
           scale: isClicking ? 0.75 : 1,
-          boxShadow: '0 0 12px rgba(6, 182, 212, 0.2)',
+          boxShadow: '0 0 12px rgba(232, 255, 25, 0.2)',
           opacity: isVisible ? 1 : 0
         };
     }
@@ -187,7 +187,7 @@ export default function CustomCursor() {
         transition={{ type: 'spring', damping: 20, stiffness: 350, mass: 0.35 }}
       >
         {cursorLabel && (
-          <span className="text-[9px] font-mono font-bold tracking-widest uppercase text-cyan-200">
+          <span className="text-[9px] font-mono font-bold tracking-widest uppercase text-[#f9ffb3]">
             {cursorLabel}
           </span>
         )}
@@ -195,7 +195,7 @@ export default function CustomCursor() {
 
       {/* 2. Precision Center Dot */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.95)]"
+        className="fixed top-0 left-0 rounded-full pointer-events-none bg-[#e8ff19] shadow-[0_0_12px_rgba(232,255,25,0.95)]"
         style={{
           x: dotX,
           y: dotY,
@@ -208,7 +208,7 @@ export default function CustomCursor() {
           borderRadius: cursorState === 'text' ? '1px' : '9999px',
           opacity: isVisible && cursorState !== 'hidden' ? 1 : 0,
           scale: isClicking ? 1.4 : 1,
-          backgroundColor: cursorState === 'pointer' ? '#67e8f9' : '#22d3ee',
+          backgroundColor: cursorState === 'pointer' ? '#f4ff80' : '#e8ff19',
         }}
         transition={{ type: 'spring', damping: 32, stiffness: 1000 }}
       />

@@ -101,7 +101,7 @@ export default function RagChatbot() {
             href={linkMatch[2]}
             target={isInternal ? '_self' : '_blank'}
             rel="noreferrer"
-            className="text-[#22d3ee] underline decoration-cyan-400/40 underline-offset-2 hover:decoration-[#22d3ee] font-medium inline-flex items-center gap-0.5"
+            className="text-[#e8ff19] underline decoration-[#e8ff19]/40 underline-offset-2 hover:decoration-[#e8ff19] font-medium inline-flex items-center gap-0.5"
           >
             <span>{linkMatch[1]}</span>
             {!isInternal && <ExternalLink className="w-2.5 h-2.5 inline opacity-70" />}
@@ -112,7 +112,7 @@ export default function RagChatbot() {
         return (
           <code
             key={idx}
-            className="px-1.5 py-0.5 rounded bg-white/[0.06] text-cyan-200 font-mono text-[11px] border border-white/10"
+            className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#f9ffb3] font-mono text-[11px] border border-white/10"
           >
             {token.slice(1, -1)}
           </code>
@@ -144,7 +144,7 @@ export default function RagChatbot() {
       if (trimmed.startsWith('- ')) {
         return (
           <div key={idx} className="flex items-start gap-2.5 mt-1.5">
-            <span className="w-1 h-1 rounded-full bg-[#22d3ee] mt-2 shrink-0" />
+            <span className="w-1 h-1 rounded-full bg-[#e8ff19] mt-2 shrink-0" />
             <div className="flex-1 text-slate-300">{renderInlineMarkdown(trimmed.slice(2))}</div>
           </div>
         );
@@ -169,15 +169,15 @@ export default function RagChatbot() {
             transition={{ duration: 0.22 }}
             onClick={() => setIsOpen(true)}
             aria-label="Open AI Assistant"
-            className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 group flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-[#0a0f1a]/92 backdrop-blur-xl border border-white/15 hover:border-cyan-400/55 text-white shadow-[0_12px_40px_rgba(0,0,0,0.75)] hover:shadow-[0_12px_40px_rgba(34,211,238,0.16)] active:scale-95 transition-all cursor-pointer"
+            className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 group flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-[#0b0b0b]/92 backdrop-blur-xl border border-white/15 hover:border-[#e8ff19]/55 text-white shadow-[0_12px_40px_rgba(0,0,0,0.75)] hover:shadow-[0_12px_40px_rgba(232,255,25,0.16)] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="w-7 h-7 rounded-full bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-[#22d3ee] group-hover:bg-[#22d3ee] group-hover:text-slate-950 transition-colors">
+            <span className="w-7 h-7 rounded-full bg-[#e8ff19]/15 border border-[#e8ff19]/35 flex items-center justify-center text-[#e8ff19] group-hover:bg-[#e8ff19] group-hover:text-black transition-colors">
               <Sparkles className="w-3.5 h-3.5" />
             </span>
             <span className="text-xs font-semibold tracking-tight text-slate-100 group-hover:text-white">
               Ask AI
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee] opacity-90" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19] opacity-90" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -192,18 +192,18 @@ export default function RagChatbot() {
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-label="Sai AI Assistant"
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[560px] max-h-[82vh] flex flex-col rounded-2xl bg-[#070b14]/96 backdrop-blur-2xl border border-white/12 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.92)] overflow-hidden"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[560px] max-h-[82vh] flex flex-col rounded-2xl bg-[#090909]/96 backdrop-blur-2xl border border-white/12 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.92)] overflow-hidden"
           >
             {/* Subtle top hairline glow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-cyan-400/55 to-transparent"
+              className="pointer-events-none absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-[#e8ff19]/55 to-transparent"
             />
 
             {/* Calm Minimal Header */}
             <div className="px-4 py-3.5 border-b border-white/8 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-[#22d3ee] text-slate-950 flex items-center justify-center shadow-sm">
+                <div className="w-7 h-7 rounded-lg bg-[#e8ff19] text-black flex items-center justify-center shadow-sm">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div className="text-left leading-tight">
@@ -219,7 +219,7 @@ export default function RagChatbot() {
                   rel="noreferrer"
                   title="Try VocalRohith Voice AI"
                   aria-label="Try VocalRohith Voice AI"
-                  className="p-2 rounded-lg text-slate-400 hover:text-[#22d3ee] hover:bg-white/5 transition-colors"
+                  className="p-2 rounded-lg text-slate-400 hover:text-[#e8ff19] hover:bg-white/5 transition-colors"
                 >
                   <Mic className="w-3.5 h-3.5" />
                 </a>
@@ -251,12 +251,12 @@ export default function RagChatbot() {
               {messages.length === 0 ? (
                 <div className="h-full flex flex-col justify-center space-y-6 px-1">
                   <div className="text-center space-y-2">
-                    <div className="w-11 h-11 rounded-2xl bg-cyan-400/10 border border-cyan-400/25 text-[#22d3ee] flex items-center justify-center mx-auto mb-3">
+                    <div className="w-11 h-11 rounded-2xl bg-[#e8ff19]/10 border border-[#e8ff19]/25 text-[#e8ff19] flex items-center justify-center mx-auto mb-3">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-white tracking-tight">
                       Ask about my{' '}
-                      <span className="font-serif italic font-normal text-[#22d3ee] text-[1.18em]">
+                      <span className="font-serif italic font-normal text-[#e8ff19] text-[1.18em]">
                         work.
                       </span>
                     </h3>
@@ -271,10 +271,10 @@ export default function RagChatbot() {
                         key={prompt}
                         type="button"
                         onClick={() => handleSendMessage(prompt)}
-                        className="group w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-cyan-400/[0.07] border border-white/8 hover:border-cyan-400/35 flex items-center justify-between gap-3 text-left text-xs text-slate-300 hover:text-white transition-all cursor-pointer"
+                        className="group w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-[#e8ff19]/[0.07] border border-white/8 hover:border-[#e8ff19]/35 flex items-center justify-between gap-3 text-left text-xs text-slate-300 hover:text-white transition-all cursor-pointer"
                       >
                         <span>{prompt}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-[#22d3ee] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-[#e8ff19] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -290,7 +290,7 @@ export default function RagChatbot() {
                       className={msg.sender === 'user' ? 'flex justify-end' : 'flex items-start gap-2.5'}
                     >
                       {msg.sender === 'assistant' && (
-                        <span className="w-5 h-5 rounded-md bg-cyan-400/12 border border-cyan-400/25 flex items-center justify-center text-[#22d3ee] shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-md bg-[#e8ff19]/12 border border-[#e8ff19]/25 flex items-center justify-center text-[#e8ff19] shrink-0 mt-0.5">
                           <Sparkles className="w-2.5 h-2.5" />
                         </span>
                       )}
@@ -298,7 +298,7 @@ export default function RagChatbot() {
                       <div
                         className={
                           msg.sender === 'user'
-                            ? 'max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-cyan-400/12 border border-cyan-400/25 text-xs sm:text-[13px] text-white leading-relaxed'
+                            ? 'max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-[#e8ff19]/12 border border-[#e8ff19]/25 text-xs sm:text-[13px] text-white leading-relaxed'
                             : 'flex-1 min-w-0 text-xs sm:text-[13px] leading-relaxed'
                         }
                       >
@@ -312,7 +312,7 @@ export default function RagChatbot() {
                                 href={src.url}
                                 target={src.url.startsWith('#') ? '_self' : '_blank'}
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/[0.04] hover:bg-cyan-400/12 text-slate-400 hover:text-[#22d3ee] border border-white/10 hover:border-cyan-400/30 transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/[0.04] hover:bg-[#e8ff19]/12 text-slate-400 hover:text-[#e8ff19] border border-white/10 hover:border-[#e8ff19]/30 transition-colors"
                               >
                                 <span>{src.title}</span>
                                 {!src.url.startsWith('#') && <ExternalLink className="w-2.5 h-2.5" />}
@@ -326,13 +326,13 @@ export default function RagChatbot() {
 
                   {isTyping && (
                     <div className="flex items-center gap-2.5">
-                      <span className="w-5 h-5 rounded-md bg-cyan-400/12 border border-cyan-400/25 flex items-center justify-center text-[#22d3ee] shrink-0">
+                      <span className="w-5 h-5 rounded-md bg-[#e8ff19]/12 border border-[#e8ff19]/25 flex items-center justify-center text-[#e8ff19] shrink-0">
                         <Sparkles className="w-2.5 h-2.5" />
                       </span>
                       <div className="flex items-center gap-1.5 py-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]/80 animate-pulse" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]/60 animate-pulse [animation-delay:160ms]" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]/40 animate-pulse [animation-delay:320ms]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19]/80 animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19]/60 animate-pulse [animation-delay:160ms]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19]/40 animate-pulse [animation-delay:320ms]" />
                       </div>
                     </div>
                   )}
@@ -342,13 +342,13 @@ export default function RagChatbot() {
             </div>
 
             {/* Clean Integrated Composer */}
-            <div className="p-3 border-t border-white/8 bg-[#05080f]/80 shrink-0">
+            <div className="p-3 border-t border-white/8 bg-[#060606]/80 shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="flex items-center gap-2 rounded-xl bg-[#0c1220] border border-white/10 focus-within:border-cyan-400/50 pl-3.5 pr-1.5 py-1.5 transition-colors"
+                className="flex items-center gap-2 rounded-xl bg-[#101010] border border-white/10 focus-within:border-[#e8ff19]/50 pl-3.5 pr-1.5 py-1.5 transition-colors"
               >
                 <input
                   id="rag-chat-input"
@@ -364,7 +364,7 @@ export default function RagChatbot() {
                   type="submit"
                   disabled={!inputQuery.trim() || isTyping}
                   aria-label="Send message"
-                  className="w-8 h-8 rounded-lg bg-[#22d3ee] hover:bg-cyan-300 disabled:bg-white/10 disabled:text-slate-500 text-slate-950 flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
+                  className="w-8 h-8 rounded-lg bg-[#e8ff19] hover:bg-[#f4ff80] disabled:bg-white/10 disabled:text-slate-500 text-black flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
                 >
                   <ArrowUp className="w-4 h-4 stroke-[2.5]" />
                 </button>

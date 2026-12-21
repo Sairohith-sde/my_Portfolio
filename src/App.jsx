@@ -14,7 +14,7 @@ import ScrollProgress from './components/ScrollProgress'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#05070d] text-slate-100 relative selection:bg-cyan-400 selection:text-slate-950">
+    <div className="min-h-screen bg-[#050505] text-slate-100 relative selection:bg-[#e8ff19] selection:text-black">
       <ScrollProgress />
       <CustomCursor />
       <Navbar />

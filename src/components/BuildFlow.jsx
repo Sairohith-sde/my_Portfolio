@@ -70,7 +70,7 @@ export default function BuildFlow() {
           >
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               From Spec to{' '}
-              <span className="font-serif italic font-normal text-[#22d3ee] text-[1.15em]">
+              <span className="font-serif italic font-normal text-[#e8ff19] text-[1.15em]">
                 Production
               </span>
             </h2>
@@ -83,16 +83,16 @@ export default function BuildFlow() {
         {/* Desktop Pixel-Locked 5-Column Flowchart */}
         <div className="hidden lg:grid grid-cols-[184px_1fr_256px_1fr_184px] items-center max-w-5xl mx-auto h-[280px]">
           {/* Col 1: Left Node (Problem / Spec) */}
-          <div className="relative px-5 py-5 rounded-2xl bg-[#0c1220]/95 border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.65)] text-center z-10">
+          <div className="relative px-5 py-5 rounded-2xl bg-[#101010]/95 border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.65)] text-center z-10">
             <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center mx-auto mb-2.5">
-              <FileCode2 className="w-4 h-4 text-[#22d3ee]" />
+              <FileCode2 className="w-4 h-4 text-[#e8ff19]" />
             </div>
             <p className="text-sm font-bold text-white">Problem / Spec</p>
             <p className="text-[11px] font-mono text-slate-400 mt-0.5">Architecture first</p>
             {/* Right port dot */}
             <span
               aria-hidden="true"
-              className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]"
+              className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#e8ff19] shadow-[0_0_8px_#e8ff19]"
             />
           </div>
 
@@ -109,7 +109,7 @@ export default function BuildFlow() {
                 <path
                   d={track.leftPath}
                   fill="none"
-                  stroke="rgba(34,211,238,0.28)"
+                  stroke="rgba(232,255,25,0.28)"
                   strokeWidth="1.75"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -117,7 +117,7 @@ export default function BuildFlow() {
                 <path
                   d={track.leftPath}
                   fill="none"
-                  stroke="rgba(34,211,238,0.55)"
+                  stroke="rgba(232,255,25,0.55)"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -133,7 +133,7 @@ export default function BuildFlow() {
                 <path
                   d={track.leftPath}
                   fill="none"
-                  stroke="#a5f3fc"
+                  stroke="#f9ffb3"
                   strokeWidth="2"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -154,22 +154,22 @@ export default function BuildFlow() {
                 <div
                   key={track.id}
                   data-card="true"
-                  className="relative h-[74px] px-4 rounded-xl bg-[#0a1324]/95 border border-cyan-400/30 hover:border-cyan-400/70 shadow-[0_10px_30px_rgba(0,0,0,0.55)] flex flex-col items-center justify-center text-center transition-colors"
+                  className="relative h-[74px] px-4 rounded-xl bg-[#0e0e0e]/95 border border-[#e8ff19]/30 hover:border-[#e8ff19]/70 shadow-[0_10px_30px_rgba(0,0,0,0.55)] flex flex-col items-center justify-center text-center transition-colors"
                 >
                   {/* Left port dot */}
                   <span
                     aria-hidden="true"
-                    className="absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-300/80"
+                    className="absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#f4ff80]/80"
                   />
                   <div className="flex items-center justify-center gap-2 text-xs font-semibold text-white">
-                    <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
+                    <Icon className="w-3.5 h-3.5 text-[#e8ff19] shrink-0" />
                     <span>{track.label}</span>
                   </div>
                   <p className="text-[10px] font-mono text-slate-400 mt-1">{track.project}</p>
                   {/* Right port dot */}
                   <span
                     aria-hidden="true"
-                    className="absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-300/80"
+                    className="absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#f4ff80]/80"
                   />
                 </div>
               );
@@ -189,7 +189,7 @@ export default function BuildFlow() {
                 <path
                   d={track.rightPath}
                   fill="none"
-                  stroke="rgba(34,211,238,0.28)"
+                  stroke="rgba(232,255,25,0.28)"
                   strokeWidth="1.75"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -197,7 +197,7 @@ export default function BuildFlow() {
                 <path
                   d={track.rightPath}
                   fill="none"
-                  stroke="rgba(34,211,238,0.55)"
+                  stroke="rgba(232,255,25,0.55)"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -213,7 +213,7 @@ export default function BuildFlow() {
                 <path
                   d={track.rightPath}
                   fill="none"
-                  stroke="#a5f3fc"
+                  stroke="#f9ffb3"
                   strokeWidth="2"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -227,35 +227,35 @@ export default function BuildFlow() {
           </svg>
 
           {/* Col 5: Right Node (Production Deploy) */}
-          <div className="relative px-5 py-5 rounded-2xl bg-[#081a2c]/95 border border-cyan-400/55 shadow-[0_0_40px_rgba(34,211,238,0.22)] text-center z-10">
+          <div className="relative px-5 py-5 rounded-2xl bg-[#11110a]/95 border border-[#e8ff19]/55 shadow-[0_0_40px_rgba(232,255,25,0.22)] text-center z-10">
             {/* Left port dot */}
             <span
               aria-hidden="true"
-              className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]"
+              className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#e8ff19] shadow-[0_0_8px_#e8ff19]"
             />
-            <div className="w-8 h-8 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-[#22d3ee] flex items-center justify-center mx-auto mb-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#e8ff19]/15 border border-[#e8ff19]/35 text-[#e8ff19] flex items-center justify-center mx-auto mb-2.5">
               <Rocket className="w-4 h-4" />
             </div>
             <p className="text-sm font-bold text-white">Production Deploy</p>
-            <p className="text-[11px] font-mono text-cyan-300/85 mt-0.5">Live & scalable</p>
+            <p className="text-[11px] font-mono text-[#f4ff80]/85 mt-0.5">Live & scalable</p>
           </div>
         </div>
 
         {/* Mobile / Tablet Vertical Pipeline */}
         <div className="lg:hidden flex flex-col items-center gap-0 max-w-md mx-auto">
-          <div className="w-full px-5 py-4 rounded-2xl bg-[#0c1220]/95 border border-white/15 text-center">
+          <div className="w-full px-5 py-4 rounded-2xl bg-[#101010]/95 border border-white/15 text-center">
             <div className="flex items-center justify-center gap-2 text-sm font-bold text-white">
-              <FileCode2 className="w-4 h-4 text-[#22d3ee]" />
+              <FileCode2 className="w-4 h-4 text-[#e8ff19]" />
               <span>Problem / Spec</span>
             </div>
             <p className="text-[11px] font-mono text-slate-400 mt-1">Architecture first</p>
           </div>
 
           <svg viewBox="0 0 2 36" className="w-[2px] h-9 overflow-visible" aria-hidden="true">
-            <path d="M 1 0 L 1 36" stroke="rgba(34,211,238,0.3)" strokeWidth="2" />
+            <path d="M 1 0 L 1 36" stroke="rgba(232,255,25,0.3)" strokeWidth="2" />
             <path
               d="M 1 0 L 1 36"
-              stroke="#a5f3fc"
+              stroke="#f9ffb3"
               strokeWidth="2.5"
               strokeLinecap="round"
               pathLength="100"
@@ -270,9 +270,9 @@ export default function BuildFlow() {
               return (
                 <div
                   key={track.id}
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#0a1324]/95 border border-cyan-400/25 flex items-center gap-3 text-left"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#0e0e0e]/95 border border-[#e8ff19]/25 flex items-center gap-3 text-left"
                 >
-                  <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0">
+                  <div className="p-2 rounded-lg bg-[#e8ff19]/10 text-[#e8ff19] shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
@@ -285,10 +285,10 @@ export default function BuildFlow() {
           </div>
 
           <svg viewBox="0 0 2 36" className="w-[2px] h-9 overflow-visible" aria-hidden="true">
-            <path d="M 1 0 L 1 36" stroke="rgba(34,211,238,0.3)" strokeWidth="2" />
+            <path d="M 1 0 L 1 36" stroke="rgba(232,255,25,0.3)" strokeWidth="2" />
             <path
               d="M 1 0 L 1 36"
-              stroke="#a5f3fc"
+              stroke="#f9ffb3"
               strokeWidth="2.5"
               strokeLinecap="round"
               pathLength="100"
@@ -298,12 +298,12 @@ export default function BuildFlow() {
             />
           </svg>
 
-          <div className="w-full px-5 py-4 rounded-2xl bg-[#081a2c]/95 border border-cyan-400/55 shadow-[0_0_32px_rgba(34,211,238,0.18)] text-center">
+          <div className="w-full px-5 py-4 rounded-2xl bg-[#11110a]/95 border border-[#e8ff19]/55 shadow-[0_0_32px_rgba(232,255,25,0.18)] text-center">
             <div className="flex items-center justify-center gap-2 text-sm font-bold text-white">
-              <Rocket className="w-4 h-4 text-[#22d3ee]" />
+              <Rocket className="w-4 h-4 text-[#e8ff19]" />
               <span>Production Deploy</span>
             </div>
-            <p className="text-[11px] font-mono text-cyan-300/80 mt-1">Live & scalable</p>
+            <p className="text-[11px] font-mono text-[#f4ff80]/80 mt-1">Live & scalable</p>
           </div>
         </div>
       </div>

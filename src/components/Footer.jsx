@@ -17,13 +17,13 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#05070d]">
+    <footer className="border-t border-white/10 bg-[#050505]">
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/8 text-left">
           {/* Brand & Direct Contact */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-[#22d3ee] text-slate-950 font-mono text-xs flex items-center justify-center font-black shadow-sm">
+              <span className="w-8 h-8 rounded-lg bg-[#e8ff19] text-black font-mono text-xs flex items-center justify-center font-black shadow-sm">
                 SR
               </span>
               <span className="text-base font-bold text-white tracking-tight">
@@ -35,7 +35,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${portfolioData.personal.email}`}
-              className="inline-flex items-center gap-2 text-xs font-mono text-cyan-300 hover:text-[#22d3ee] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono text-[#f4ff80] hover:text-[#e8ff19] transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{portfolioData.personal.email}</span>
@@ -47,7 +47,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#22d3ee] hover:border-cyan-400/40 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#e8ff19] hover:border-[#e8ff19]/40 flex items-center justify-center transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -56,14 +56,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#22d3ee] hover:border-cyan-400/40 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#e8ff19] hover:border-[#e8ff19]/40 flex items-center justify-center transition-colors"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${portfolioData.personal.email}`}
                 aria-label="Email"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#22d3ee] hover:border-cyan-400/40 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-[#e8ff19] hover:border-[#e8ff19]/40 flex items-center justify-center transition-colors"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -81,7 +81,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-[#22d3ee] transition-colors"
+                      className="text-sm text-slate-400 hover:text-[#e8ff19] transition-colors"
                     >
                       {link.label}
                     </a>
@@ -101,7 +101,7 @@ export default function Footer() {
                       href={p.liveDemo}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-[#22d3ee] transition-colors"
+                      className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-[#e8ff19] transition-colors"
                     >
                       <span>{p.title}</span>
                       <ExternalLink className="w-3 h-3 opacity-60" />
@@ -121,7 +121,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-400 hover:text-[#22d3ee] hover:border-cyan-400/40 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-400 hover:text-[#e8ff19] hover:border-[#e8ff19]/40 active:scale-95 transition-all cursor-pointer"
             title="Scroll to top"
             aria-label="Scroll back to top"
           >

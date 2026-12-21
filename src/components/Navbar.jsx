@@ -67,13 +67,13 @@ export default function Navbar() {
       <nav
         className={`pointer-events-auto flex items-center justify-between gap-4 md:gap-7 px-4 sm:px-5 py-2 rounded-full border transition-all duration-300 ${
           scrolled
-            ? 'bg-[#05070d]/88 backdrop-blur-xl border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)]'
-            : 'bg-[#080c16]/75 backdrop-blur-lg border-white/10'
+            ? 'bg-[#050505]/88 backdrop-blur-xl border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)]'
+            : 'bg-[#0a0a0a]/75 backdrop-blur-lg border-white/10'
         }`}
       >
         {/* Brand */}
         <a href="#hero" className="flex items-center gap-2.5 text-white font-bold tracking-tight group shrink-0">
-          <span className="w-7 h-7 rounded-lg bg-[#22d3ee] flex items-center justify-center text-xs font-mono text-slate-950 font-black shadow-sm group-hover:scale-105 transition-transform">
+          <span className="w-7 h-7 rounded-lg bg-[#e8ff19] flex items-center justify-center text-xs font-mono text-black font-black shadow-sm group-hover:scale-105 transition-transform">
             SR
           </span>
           <span className="hidden sm:inline text-sm font-semibold tracking-tight text-white">
@@ -89,7 +89,7 @@ export default function Navbar() {
               href={link.href}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                 activeSection === link.id
-                  ? 'text-[#22d3ee] bg-cyan-400/10'
+                  ? 'text-[#e8ff19] bg-[#e8ff19]/10'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -122,15 +122,15 @@ export default function Navbar() {
             href="https://vocalrohithai.vercel.app/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-cyan-400/15 text-slate-200 hover:text-[#22d3ee] border border-white/10 hover:border-cyan-400/40 transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-[#e8ff19]/15 text-slate-200 hover:text-[#e8ff19] border border-white/10 hover:border-[#e8ff19]/40 transition-all active:scale-95 cursor-pointer"
           >
-            <Mic className="w-3.5 h-3.5 text-[#22d3ee]" />
+            <Mic className="w-3.5 h-3.5 text-[#e8ff19]" />
             <span className="hidden sm:inline">Voice AI</span>
           </a>
 
           <button
             onClick={handleDownloadResume}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-[#22d3ee] hover:bg-cyan-300 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.28)] active:scale-95 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-[#e8ff19] hover:bg-[#f4ff80] text-black shadow-[0_0_20px_rgba(232,255,25,0.28)] active:scale-95 transition-all cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Resume</span>
@@ -148,7 +148,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto fixed inset-x-4 top-20 bg-[#080c16]/96 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-3 lg:hidden z-50">
+        <div className="pointer-events-auto fixed inset-x-4 top-20 bg-[#0a0a0a]/96 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-3 lg:hidden z-50">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
@@ -157,7 +157,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   activeSection === link.id
-                    ? 'bg-cyan-400/12 text-[#22d3ee] font-semibold border border-cyan-400/25'
+                    ? 'bg-[#e8ff19]/12 text-[#e8ff19] font-semibold border border-[#e8ff19]/25'
                     : 'text-slate-300 hover:bg-white/5'
                 }`}
               >

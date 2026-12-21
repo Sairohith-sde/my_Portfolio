@@ -48,8 +48,8 @@ const CORE_PILLARS = [
 
 function MarqueePill({ name, icon: Icon }) {
   return (
-    <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0e1422] border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:border-cyan-400/40 hover:text-white transition-colors">
-      <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
+    <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#121212] border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:border-[#e8ff19]/40 hover:text-white transition-colors">
+      <Icon className="w-3.5 h-3.5 text-[#e8ff19] shrink-0" />
       <span>{name}</span>
     </div>
   );
@@ -57,16 +57,16 @@ function MarqueePill({ name, icon: Icon }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-[#05070d] py-24 sm:py-28">
+    <section id="skills" className="bg-[#050505] py-24 sm:py-28">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#22d3ee] mb-3">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#e8ff19] mb-3">
             CORE_STACK
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
             <span className="text-white">Focused </span>
-            <span className="font-serif italic font-normal text-[#22d3ee] text-[1.12em]">
+            <span className="font-serif italic font-normal text-[#e8ff19] text-[1.12em]">
               Tech Stack
             </span>
           </h2>
@@ -76,7 +76,7 @@ export default function Skills() {
         </div>
 
         {/* Compact Dual-Row Edge-Fade Infinite Marquee */}
-        <div className="marquee-container relative mb-10 rounded-2xl bg-[#0a0f1a]/90 border border-white/10 py-5 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+        <div className="marquee-container relative mb-10 rounded-2xl bg-[#0b0b0b]/90 border border-white/10 py-5 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
           <div className="edge-fade-x space-y-2.5">
             <div className="marquee-track gap-2.5 px-2">
               {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1, ...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, i) => (
@@ -103,11 +103,11 @@ export default function Skills() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 data-card="true"
-                className="rounded-2xl bg-[#0a0f1a]/80 border border-white/10 hover:border-cyan-400/35 p-6 transition-colors backdrop-blur-sm flex flex-col justify-between"
+                className="rounded-2xl bg-[#0b0b0b]/80 border border-white/10 hover:border-[#e8ff19]/35 p-6 transition-colors backdrop-blur-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] border border-cyan-400/20">
+                    <div className="p-2 rounded-lg bg-[#e8ff19]/10 text-[#e8ff19] border border-[#e8ff19]/20">
                       <Icon className="w-4 h-4" />
                     </div>
                     <h3 className="text-sm font-bold text-white tracking-tight">

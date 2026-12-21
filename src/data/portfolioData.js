@@ -46,7 +46,7 @@ export const portfolioData = {
       "github": "https://github.com/Sairohith-sde/voice_faq_bot",
       "liveDemo": "https://vocalrohithai.vercel.app/",
       "badge": "Flagship · Voice AI",
-      "accent": "from-cyan-500/20 to-purple-600/20",
+      "accent": "from-[#e8ff19]/15 to-white/10",
       "metrics": [
         {
           "label": "Voice Latency",
@@ -82,7 +82,7 @@ export const portfolioData = {
       "github": "https://github.com/Sairohith-sde/Agentflow_AI",
       "liveDemo": "https://agentflow-client.vercel.app/",
       "badge": "Featured · Agentic AI",
-      "accent": "from-cyan-500/20 to-blue-600/20",
+      "accent": "from-[#e8ff19]/15 to-neutral-800/40",
       "metrics": [
         {
           "label": "Architecture",
@@ -116,7 +116,7 @@ export const portfolioData = {
       "github": "https://github.com/Sairohith-sde/greenops-code-auditor",
       "liveDemo": "https://greenops-code-auditor-eight.vercel.app/",
       "badge": "Idea2Impact 2026 Nominee",
-      "accent": "from-emerald-500/20 to-teal-600/20",
+      "accent": "from-white/12 to-neutral-800/40",
       "metrics": [
         {
           "label": "Languages Ingested",
@@ -152,7 +152,7 @@ export const portfolioData = {
       "github": "https://github.com/Sairohith-sde/sahayak-ai",
       "liveDemo": "https://sahayak-portal-nhm.vercel.app/login",
       "badge": "Healthcare AI",
-      "accent": "from-indigo-500/20 to-purple-600/20",
+      "accent": "from-[#e8ff19]/10 to-white/8",
       "metrics": [
         {
           "label": "Compliance",
@@ -185,7 +185,7 @@ export const portfolioData = {
       "github": "https://github.com/Sairohith-sde/studentpaste",
       "liveDemo": "https://studentpaste.app",
       "badge": "Production Live",
-      "accent": "from-amber-500/20 to-orange-600/20",
+      "accent": "from-white/12 to-neutral-800/30",
       "metrics": [
         {
           "label": "Simulation",
