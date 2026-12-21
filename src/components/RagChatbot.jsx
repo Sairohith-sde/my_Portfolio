@@ -351,6 +351,8 @@ export default function RagChatbot() {
                 className="flex items-center gap-2 rounded-xl bg-[#0c1220] border border-white/10 focus-within:border-cyan-400/50 pl-3.5 pr-1.5 py-1.5 transition-colors"
               >
                 <input
+                  id="rag-chat-input"
+                  name="ragQuery"
                   ref={inputRef}
                   type="text"
                   value={inputQuery}

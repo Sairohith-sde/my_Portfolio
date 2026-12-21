@@ -1,338 +1,358 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Layers,
+  ArrowUpRight,
   Mic,
-  Award,
-  AudioWaveform,
-  GitBranch,
-  LayoutGrid,
   Workflow,
+  AudioWaveform,
   Rocket,
+  Sparkles,
   GraduationCap,
+  Layers,
+  ShieldCheck,
+  Terminal,
+  Cpu,
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './SocialIcons';
-import { portfolioData } from '../data/portfolioData';
 import CornerButton from './CornerButton';
+import { portfolioData } from '../data/portfolioData';
 
-const ROLES = [
-  'Full-Stack Software Engineer',
-  'Applied AI & LLM Systems Engineer',
-  'Agentic Automations Workflow Builder'
+// Crisp bespoke live mini-UI visuals for each flagship build in the hero showreel
+function MiniVisual({ id }) {
+  if (id === 'vocalrohith') {
+    const bars = [26, 52, 82, 46, 94, 62, 34, 78, 56, 40, 88, 48, 30];
+    return (
+      <div className="h-24 w-full flex items-center justify-center gap-1 px-4 rounded-xl bg-[#04070e] border border-white/5 overflow-hidden">
+        {bars.map((h, i) => (
+          <motion.span
+            key={i}
+            animate={{ height: [`${Math.max(18, h * 0.45)}%`, `${h}%`, `${Math.max(18, h * 0.55)}%`] }}
+            transition={{
+              duration: 1.4 + (i % 4) * 0.25,
+              repeat: Infinity,
+              ease: 'easeInOut',
+              delay: i * 0.08,
+            }}
+            className="w-1.5 rounded-full bg-gradient-to-t from-cyan-500/40 via-[#22d3ee] to-cyan-100"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (id === 'agentflow') {
+    return (
+      <div className="h-24 w-full relative flex items-center justify-between px-4 rounded-xl bg-[#04070e] border border-white/5 overflow-hidden">
+        <div className="absolute inset-0 bg-dot-grid opacity-30" />
+        <svg viewBox="0 0 220 70" className="absolute inset-0 w-full h-full" aria-hidden="true">
+          <path d="M 38 35 C 72 35, 72 16, 110 16" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+          <path d="M 38 35 C 72 35, 72 54, 110 54" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+          <path d="M 110 16 C 148 16, 148 35, 182 35" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+          <path d="M 110 54 C 148 54, 148 35, 182 35" fill="none" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+        </svg>
+        <div className="relative z-10 w-6 h-6 rounded-md bg-white/5 border border-white/15 flex items-center justify-center">
+          <span className="w-2 h-2 rounded-full bg-[#22d3ee]" />
+        </div>
+        <div className="relative z-10 flex flex-col gap-3">
+          <div className="px-2 py-0.5 rounded bg-cyan-400/12 border border-cyan-400/35 text-[8px] font-mono text-cyan-200">PLAN</div>
+          <div className="px-2 py-0.5 rounded bg-cyan-400/12 border border-cyan-400/35 text-[8px] font-mono text-cyan-200">HEAL</div>
+        </div>
+        <div className="relative z-10 w-6 h-6 rounded-md bg-[#22d3ee]/20 border border-cyan-400/50 flex items-center justify-center">
+          <Workflow className="w-3 h-3 text-[#22d3ee]" />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'greenops') {
+    const metrics = [
+      { label: 'O(n²)', w: '88%', color: 'bg-slate-600' },
+      { label: 'O(n log n)', w: '42%', color: 'bg-cyan-400/80' },
+      { label: 'O(n)', w: '24%', color: 'bg-[#22d3ee]' },
+    ];
+    return (
+      <div className="h-24 w-full flex flex-col justify-center gap-2 px-4 rounded-xl bg-[#04070e] border border-white/5">
+        {metrics.map((m) => (
+          <div key={m.label} className="flex items-center gap-2">
+            <span className="text-[9px] font-mono text-slate-400 w-14 text-left shrink-0">{m.label}</span>
+            <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden">
+              <div className={`h-full rounded-full ${m.color}`} style={{ width: m.w }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === 'sahayak') {
+    return (
+      <div className="h-24 w-full flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#04070e] border border-white/5">
+        <div className="px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-center">
+          <Sparkles className="w-3.5 h-3.5 text-[#22d3ee] mx-auto mb-1" />
+          <p className="text-[8px] font-mono text-slate-300">Gemini Cloud</p>
+        </div>
+        <span className="text-[10px] font-mono text-cyan-400/70">⇄</span>
+        <div className="px-2.5 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/30 text-center">
+          <Cpu className="w-3.5 h-3.5 text-[#22d3ee] mx-auto mb-1" />
+          <p className="text-[8px] font-mono text-cyan-200">Ollama Local</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-24 w-full flex flex-col justify-center gap-1.5 px-4 rounded-xl bg-[#04070e] border border-white/5 text-left font-mono">
+      <div className="flex items-center gap-1.5 mb-0.5">
+        <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+        <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]" />
+        <span className="text-[8px] text-slate-500 ml-1">sync.ts</span>
+      </div>
+      <p className="text-[9px] text-slate-400"><span className="text-[#22d3ee]">const</span> bridge = sync.connect();</p>
+      <p className="text-[9px] text-slate-300">bridge.<span className="text-cyan-300">type</span>(clipboard);</p>
+    </div>
+  );
+}
+
+const SHOWREEL_ITEMS = [
+  {
+    id: 'vocalrohith',
+    title: 'VocalRohith AI',
+    meta: '< 400ms Voice Twin',
+    href: 'https://vocalrohithai.vercel.app/',
+    badge: 'Flagship',
+  },
+  {
+    id: 'agentflow',
+    title: 'Agentflow AI',
+    meta: '5-Agent Automation',
+    href: 'https://agentflow-client.vercel.app/',
+    badge: 'Agentic',
+  },
+  {
+    id: 'greenops',
+    title: 'GreenOps Auditor',
+    meta: 'Big-O Eco Analysis',
+    href: 'https://greenops-code-auditor-eight.vercel.app/',
+    badge: 'Nominee',
+  },
+  {
+    id: 'sahayak',
+    title: 'Sahayak AI',
+    meta: 'Dual-Engine Clinical',
+    href: 'https://sahayak-portal-nhm.vercel.app/login',
+    badge: 'Offline AI',
+  },
+  {
+    id: 'studentpaste',
+    title: 'StudentPaste',
+    meta: 'Keystroke Sync Tool',
+    href: 'https://studentpaste.app',
+    badge: 'Live Tool',
+  },
 ];
 
-const PROOF_PILLS = [
-  {
-    icon: LayoutGrid,
-    label: '5 Live Shipped Apps',
-    pos: 'lg:top-8 lg:-left-16',
-    delay: 0.25,
-  },
-  {
-    icon: AudioWaveform,
-    label: '< 400ms Voice AI',
-    pos: 'lg:top-20 lg:-right-14',
-    delay: 0.35,
-  },
-  {
-    icon: GitBranch,
-    label: '5-Agent Loop',
-    pos: 'lg:bottom-20 lg:-left-12',
-    delay: 0.45,
-  },
-  {
-    icon: Award,
-    label: "Idea2Impact '26 Nominee",
-    pos: 'lg:bottom-8 lg:-right-12',
-    delay: 0.55,
-  },
+const HERO_METRICS = [
+  { value: '5', label: 'Live Shipped Apps' },
+  { value: '< 400ms', label: 'Voice AI Latency' },
+  { value: '5-Agent', label: 'Self-Healing Loop' },
+  { value: "Idea2Impact '26", label: 'Hackathon Nominee' },
 ];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    let timer;
-
-    if (!isDeleting && displayText === currentRole) {
-      timer = setTimeout(() => setIsDeleting(true), 1600);
-    } else if (isDeleting && displayText === '') {
-      timer = setTimeout(() => {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      }, 250);
-    } else {
-      const updateSpeed = isDeleting ? 40 : 75;
-      timer = setTimeout(() => {
-        setDisplayText(
-          isDeleting
-            ? currentRole.substring(0, displayText.length - 1)
-            : currentRole.substring(0, displayText.length + 1)
-        );
-      }, updateSpeed);
-    }
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex]);
-
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden bg-[#05070d]"
-    >
-      {/* Atmospheric Deep Navy Backdrop & Dot Grid */}
+    <section id="hero" className="relative overflow-hidden bg-[#03050a]">
+      {/* Atmospheric Horizon Arc & Volumetric Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_75%_40%,rgba(6,78,118,0.32),transparent_65%),radial-gradient(ellipse_55%_45%_at_18%_12%,rgba(14,116,144,0.16),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-5%,rgba(34,211,238,0.22),transparent_62%),radial-gradient(ellipse_55%_40%_at_50%_42%,rgba(6,78,118,0.26),transparent_68%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-dot-grid opacity-55 [mask-image:radial-gradient(ellipse_80%_75%_at_50%_40%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-dot-grid opacity-45 [mask-image:radial-gradient(ellipse_72%_65%_at_50%_30%,black,transparent)]"
       />
 
-      <div className="relative z-10 pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Main 2-Column Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      {/* Glowing curved horizon edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[540px] sm:top-[580px] left-1/2 -translate-x-1/2 w-[1400px] h-[520px] rounded-[100%] border-t border-cyan-400/20 bg-[radial-gradient(ellipse_60%_25%_at_50%_0%,rgba(34,211,238,0.09),transparent_65%)]"
+      />
 
-          {/* Left Column: Headline, Bio & CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col items-start text-left space-y-6"
-          >
-            {/* Status Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c101a]/90 border border-white/10 text-slate-300 text-xs font-mono shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              <span>{portfolioData.personal.status}</span>
-            </div>
-
-            {/* Editorial Two-Font Headline */}
-            <div className="space-y-2.5">
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
-                Hi, I'm {portfolioData.personal.name}
-              </h1>
-              <p className="text-2xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
-                Building AI systems that{' '}
-                <span className="font-serif italic font-normal text-[#22d3ee] text-[1.16em] tracking-normal">
-                  actually ship.
-                </span>
-              </p>
-
-              {/* Subtle Typewriter Role Line */}
-              <div className="h-7 flex items-center pt-1">
-                <span className="font-mono text-sm sm:text-base text-slate-400 flex items-center gap-1.5">
-                  <span className="text-[#22d3ee] font-bold">&gt;</span>
-                  <span>{displayText}</span>
-                  <span className="w-2 h-4 bg-[#22d3ee] animate-pulse ml-0.5" />
-                </span>
-              </div>
-            </div>
-
-            {/* Bio paragraph */}
-            <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
-              {portfolioData.personal.bio}
-            </p>
-
-            {/* Unified Action CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <CornerButton href="#projects" variant="cyan">
-                <span>Explore Projects</span>
-                <ArrowRight className="w-4 h-4" />
-              </CornerButton>
-
-              <a
-                href="https://vocalrohithai.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm bg-[#0c1220] hover:bg-cyan-400/10 text-cyan-200 border border-cyan-400/25 hover:border-cyan-400/55 active:scale-[0.98] transition-all"
-              >
-                <Mic className="w-4 h-4 text-[#22d3ee]" />
-                <span>Talk to VocalRohith AI</span>
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm bg-[#0c101a] hover:bg-slate-800/90 text-slate-200 border border-white/10 hover:border-white/20 active:scale-[0.98] transition-all"
-              >
-                <span>Contact Me</span>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-4 pt-1 text-slate-500 text-xs font-mono">
-              <span>CONNECT:</span>
-              <a
-                href={portfolioData.personal.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 text-slate-400 hover:text-[#22d3ee] transition-colors"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-              <span className="text-slate-700">·</span>
-              <a
-                href={portfolioData.personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 text-slate-400 hover:text-[#22d3ee] transition-colors"
-              >
-                <LinkedinIcon className="w-3.5 h-3.5" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Radial Concentric Portrait Showcase */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center lg:items-end relative py-4 lg:py-8"
-          >
-            <div className="relative w-full max-w-[320px] sm:max-w-[350px] lg:mr-8 flex flex-col items-center">
-              {/* Subtle Concentric Orbital Rings */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] rounded-full border border-cyan-400/12"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] sm:w-[540px] sm:h-[540px] rounded-full border border-cyan-400/7"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-cyan-500/12 blur-3xl"
-              />
-
-              {/* Portrait Card (Exact Original Image Preserved) */}
-              <div className="relative z-10 w-full group">
-                <div className="absolute -inset-0.5 rounded-[26px] bg-gradient-to-b from-cyan-400/30 via-white/5 to-cyan-500/15 opacity-75 group-hover:opacity-100 blur-[1px] transition-opacity duration-500 pointer-events-none" />
-                <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-white/15 bg-[#0c101a] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9)]">
-                  <img
-                    src="/sai-rohith-portrait.jpg"
-                    alt="Sai Rohith - Software Engineer & Applied AI Developer"
-                    className="w-full h-full object-cover object-top select-none pointer-events-none group-hover:scale-[1.02] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#05070d]/45 via-transparent to-transparent pointer-events-none" />
-                </div>
-              </div>
-
-              {/* Desktop Floating Proof Pills (outside the face area) */}
-              {PROOF_PILLS.map((pill) => {
-                const Icon = pill.icon;
-                return (
-                  <motion.div
-                    key={pill.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: pill.delay }}
-                    className={`hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0a101d]/90 backdrop-blur-md border border-white/12 shadow-[0_12px_30px_rgba(0,0,0,0.6)] text-xs font-medium text-slate-100 whitespace-nowrap z-20 absolute ${pill.pos}`}
-                  >
-                    <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
-                    <span>{pill.label}</span>
-                  </motion.div>
-                );
-              })}
-
-              {/* Mobile / Tablet 2x2 Proof Pills Grid */}
-              <div className="grid grid-cols-2 gap-2.5 w-full mt-5 lg:hidden relative z-20">
-                {PROOF_PILLS.map((pill) => {
-                  const Icon = pill.icon;
-                  return (
-                    <div
-                      key={pill.label}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0a101d]/90 border border-white/10 text-[11px] font-medium text-slate-200"
-                    >
-                      <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
-                      <span className="truncate">{pill.label}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Agentic Solutions & Engineering Capabilities Card */}
+      {/* CENTERED CINEMATIC STAGE */}
+      <div className="relative z-10 pt-28 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+        {/* Presenter Avatar Pill (Sai Rohith's real portrait, seamlessly integrated!) */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 relative z-10"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#0a101d]/90 border border-white/12 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.6)] mb-8"
         >
-          <div className="rounded-2xl bg-[#0a0e18]/90 border border-white/10 p-6 sm:p-7 backdrop-blur-md text-left hover:border-cyan-400/25 transition-colors">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/8 mb-6">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#22d3ee]">
-                  AGENTIC_SOLUTIONS
-                </p>
-                <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                  What I Build for Founders, Teams & Businesses
-                </h3>
-              </div>
-              <span className="inline-flex items-center gap-1.5 self-start md:self-auto px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{portfolioData.recruiterSnapshot.availability}</span>
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
-                  <Workflow className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Agentic Workflows</p>
-                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
-                    Autonomous multi-agent pipelines connecting Gmail, Slack, Sheets & custom tools with self-healing runs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
-                  <AudioWaveform className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Voice & RAG Assistants</p>
-                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
-                    Low-latency voice twins and grounded AI chatbots trained on your docs, FAQs, and business knowledge.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
-                  <Rocket className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Custom Web & MVP Builds</p>
-                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
-                    Production-ready Next.js & FastAPI apps shipped end-to-end for startups and rapid product launches.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-white/8 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-[#22d3ee]" />
-                <span>{portfolioData.recruiterSnapshot.education}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#22d3ee]" />
-                <span>5 Live Production Deployments</span>
-              </span>
-            </div>
-          </div>
+          <img
+            src="/sai-rohith-portrait.jpg"
+            alt="Sai Rohith"
+            className="w-7 h-7 rounded-full object-cover object-top ring-1 ring-cyan-400/40"
+          />
+          <span className="text-xs font-medium text-slate-200">
+            Sai Rohith
+          </span>
+          <span className="w-1 h-1 rounded-full bg-slate-600" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Available for Builds
+          </span>
         </motion.div>
+
+        {/* Monumental Centered Editorial Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-2 max-w-4xl mx-auto"
+        >
+          <p className="font-serif italic text-xl sm:text-3xl text-slate-300 tracking-wide">
+            autonomous AI systems
+          </p>
+          <h1 className="text-5xl sm:text-7xl lg:text-[82px] font-black tracking-[-0.04em] leading-[0.98] text-white">
+            Built to{' '}
+            <span className="bg-gradient-to-b from-[#a5f3fc] via-[#22d3ee] to-cyan-500 bg-clip-text text-transparent">
+              Ship.
+            </span>
+          </h1>
+        </motion.div>
+
+        {/* Tight 2-line Value Proposition */}
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
+        >
+          I build multi-agent workflow automations, voice AI assistants, and full-stack products for founders, teams, and modern businesses.
+        </motion.p>
+
+        {/* Exactly 2 Crisp Focal CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+        >
+          <CornerButton href="#contact" variant="cyan" className="px-7 py-3.5">
+            <span>Start a Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </CornerButton>
+
+          <a
+            href="https://vocalrohithai.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#0a101d]/90 hover:bg-cyan-400/10 text-slate-100 hover:text-white border border-white/12 hover:border-cyan-400/45 transition-all active:scale-[0.98]"
+          >
+            <Mic className="w-4 h-4 text-[#22d3ee]" />
+            <span>Talk to Voice AI</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-400/12 text-[#22d3ee] border border-cyan-400/25">
+              Live
+            </span>
+          </a>
+        </motion.div>
+      </div>
+
+      {/* FULL-BLEED CINEMATIC SHOWREEL STRIP (All 5 Live AI Builds) */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full mt-2 pb-12"
+      >
+        <div className="marquee-container relative overflow-hidden edge-fade-x py-2">
+          <div className="marquee-track gap-4 px-2">
+            {[...SHOWREEL_ITEMS, ...SHOWREEL_ITEMS].map((item, idx) => (
+              <a
+                key={`${item.id}-${idx}`}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                data-card="true"
+                className="group w-[260px] sm:w-[290px] shrink-0 rounded-2xl bg-[#090e1a]/92 border border-white/10 hover:border-cyan-400/45 p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] text-left"
+              >
+                <MiniVisual id={item.id} />
+                <div className="mt-3 px-1 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-white group-hover:text-[#22d3ee] transition-colors truncate">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] font-mono text-slate-400 truncate">{item.meta}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] text-slate-300 border border-white/10">
+                      {item.badge}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#22d3ee] transition-colors" />
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* CLEAN SINGLE-ROW METRICS BAR */}
+      <div className="relative z-10 border-y border-white/8 bg-[#05080f]/75 backdrop-blur-sm">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {HERO_METRICS.map((m) => (
+            <div key={m.label}>
+              <p className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                {m.value}
+              </p>
+              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 mt-1">
+                {m.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Agentic Solutions 3-Pillar Strip */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+          {[
+            {
+              icon: Workflow,
+              title: 'Agentic Workflows',
+              desc: 'Autonomous multi-agent pipelines connecting Gmail, Slack, Sheets & custom tools with self-healing runs.',
+            },
+            {
+              icon: AudioWaveform,
+              title: 'Voice & RAG Assistants',
+              desc: 'Low-latency voice twins and grounded AI chatbots trained on your docs, FAQs, and business knowledge.',
+            },
+            {
+              icon: Rocket,
+              title: 'Custom Web & MVP Builds',
+              desc: 'Production-ready Next.js & FastAPI apps shipped end-to-end for startups and rapid product launches.',
+            },
+          ].map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                data-card="true"
+                className="rounded-2xl bg-[#0a0f1a]/80 border border-white/10 hover:border-cyan-400/35 p-6 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-xl bg-cyan-400/10 border border-cyan-400/20 text-[#22d3ee] flex items-center justify-center mb-4">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-white mb-1.5">{pillar.title}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{pillar.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
