@@ -138,15 +138,16 @@ export default function Hero() {
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Integrated Portrait Container */}
-          <div className="relative z-10 w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] flex flex-col items-center">
-            <div className="relative w-full">
+          <div className="relative z-10 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] flex flex-col items-center">
+            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-slate-700/70 ring-1 ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] bg-slate-900">
               <img
-                src="/sai-rohith-portrait-editorial.png"
+                src="/sai-rohith-portrait.jpg"
                 alt="Sai Rohith - Software Engineer & Applied AI Developer"
-                className="w-full h-auto object-cover select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]"
+                className="w-full h-full object-cover object-top select-none pointer-events-none"
               />
-              {/* Bottom Edge Fade into #0b0f19 */}
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/80 to-transparent pointer-events-none" />
+              {/* Subtle Edge Integration */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/40 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-cyan-400/10 rounded-3xl pointer-events-none" />
             </div>
           </div>
         </div>
