@@ -2,9 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import CornerButton from './CornerButton';
-import { portfolioData } from '../data/portfolioData';
 
 export default function SpotlightCta() {
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="relative overflow-hidden bg-[#05070d] border-t border-white/5 py-28 sm:py-36">
       {/* Overhead Volumetric Spotlight Beam */}
@@ -35,7 +39,8 @@ export default function SpotlightCta() {
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
           <CornerButton
-            href={`mailto:${portfolioData.personal.email}?subject=Agentic%20AI%20Project%20Inquiry`}
+            href="#contact"
+            onClick={scrollToContact}
             variant="white"
             className="px-9 py-3.5 text-sm"
           >

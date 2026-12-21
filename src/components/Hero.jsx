@@ -238,7 +238,15 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="mt-9 flex flex-wrap items-center justify-center gap-4"
         >
-          <CornerButton href="#contact" variant="cyan" className="px-7 py-3.5">
+          <CornerButton
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            variant="cyan"
+            className="px-7 py-3.5"
+          >
             <span>Start a Project</span>
             <ArrowRight className="w-4 h-4" />
           </CornerButton>

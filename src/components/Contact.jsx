@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Copy, Check, Mail, Mic, Sparkles, Workflow, Layers } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Copy, Check, Mail, Mic, Sparkles, Workflow, Layers, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import CornerButton from './CornerButton';
 import { portfolioData } from '../data/portfolioData';
@@ -32,15 +32,29 @@ const ENGAGEMENT_OPTIONS = [
 export default function Contact() {
   const [selected, setSelected] = useState(ENGAGEMENT_OPTIONS[0]);
   const [copied, setCopied] = useState(false);
+  const [actionNotice, setActionNotice] = useState(false);
 
-  const mailtoUrl = `mailto:${portfolioData.personal.email}?subject=${encodeURIComponent(
+  const email = portfolioData.personal.email;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    email
+  )}&su=${encodeURIComponent(selected.subject)}&body=${encodeURIComponent(selected.body)}`;
+  const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
     selected.subject
   )}&body=${encodeURIComponent(selected.body)}`;
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(portfolioData.personal.email);
+    navigator.clipboard?.writeText(email).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleSendEmailClick = () => {
+    // Also copy email as a zero-friction fallback in case popups/mail handlers are blocked
+    navigator.clipboard?.writeText(email).catch(() => {});
+    setCopied(true);
+    setActionNotice(true);
+    setTimeout(() => setCopied(false), 2600);
+    setTimeout(() => setActionNotice(false), 4500);
   };
 
   return (
@@ -106,11 +120,14 @@ export default function Contact() {
           {/* Direct Email Copy Strip */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#05070d]/90 border border-white/10 max-w-lg mx-auto">
             <a
-              href={mailtoUrl}
+              href={gmailUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleSendEmailClick}
               className="flex items-center gap-2.5 text-sm sm:text-base font-mono font-semibold text-white hover:text-[#22d3ee] transition-colors truncate"
             >
               <Mail className="w-4 h-4 text-[#22d3ee] shrink-0" />
-              <span className="truncate">{portfolioData.personal.email}</span>
+              <span className="truncate">{email}</span>
             </a>
             <button
               type="button"
@@ -131,12 +148,40 @@ export default function Contact() {
             </button>
           </div>
 
-          {/* Primary Action CTA */}
-          <div className="pt-1">
-            <CornerButton href={mailtoUrl} variant="cyan" className="px-8 py-3.5">
+          {/* Primary Action CTA: Opens Gmail Compose in browser (works even without desktop Outlook!) */}
+          <div className="flex flex-col items-center gap-3 pt-1">
+            <CornerButton
+              href={gmailUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleSendEmailClick}
+              variant="cyan"
+              className="px-8 py-3.5"
+            >
               <span>Send Email</span>
               <ArrowRight className="w-4 h-4" />
             </CornerButton>
+
+            <a
+              href={mailtoUrl}
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition-colors"
+            >
+              <span>or open default mail app</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+
+            <AnimatePresence>
+              {actionNotice && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  className="text-xs font-mono text-emerald-400"
+                >
+                  Opening Gmail compose · {email} copied to clipboard
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Quiet Links Row */}
