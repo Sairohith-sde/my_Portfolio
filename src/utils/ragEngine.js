@@ -209,6 +209,17 @@ export function generateRagResponse(query, retrievedDocs) {
     };
   }
 
+  // Intent 1.5: Agentic Solutions / Freelance Services
+  if (q.includes('solution') || q.includes('freelance') || q.includes('service') || q.includes('automate') || q.includes('start a project') || (q.includes('build') && q.includes('can you'))) {
+    return {
+      text: `### **Agentic Solutions I Build**\n\n- **Agentic Workflows**: Autonomous multi-agent pipelines connecting Gmail, Slack, Discord, Sheets, and custom tools with self-healing execution.\n- **Voice & RAG Assistants**: Low-latency voice twins and grounded AI chatbots trained on your docs, FAQs, and internal knowledge.\n- **Custom Web & MVP Builds**: Production-ready Next.js & FastAPI apps shipped end-to-end for founders and startups.\n\nReady to scope a workflow? Reach out at \`rohithsai523@gmail.com\` or jump to [Contact](#contact).`,
+      sources: [
+        { title: 'Agentflow AI', url: 'https://agentflow-client.vercel.app/' },
+        { title: 'VocalRohith AI', url: 'https://vocalrohithai.vercel.app/' },
+      ]
+    };
+  }
+
   // Intent 2: Projects Overview
   if (q.includes('project') && (q.includes('top') || q.includes('best') || q.includes('all') || q.includes('show') || q.includes('list'))) {
     return {
@@ -228,7 +239,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 3: Specific Project - Agentflow
   if (q.includes('agentflow') || q.includes('multi-agent') || q.includes('5-agent') || (q.includes('agent') && !q.includes('greenops'))) {
     return {
-      text: `### **Agentflow AI** — Autonomous Multi-Agent Automation Platform\n\n- **Architecture**: Features an autonomous **5-Agent Cooperative Execution Loop** (Planner, Generator, Validator, Executor, and Monitor with automated self-healing).\n- **Visual Builder**: Interactive **React Flow** drag-and-drop canvas for composing complex trigger-action pipelines.\n- **Security**: Built-in **AES-256 Encrypted Credential Vault** for safely managing OAuth credentials (Slack, Gmail, Discord, Sheets).\n- **Real-Time Engine**: Step-by-step live event streaming over **Socket.IO** and background task processing with **Redis BullMQ**.\n- **Tech Stack**: Next.js 15, React 19, Node.js, Express, MongoDB, Socket.IO, Redis, React Flow.\n\n🔗 **Live App**: [agentflow-client.vercel.app](https://agentflow-client.vercel.app/)\n💻 **GitHub**: [github.com/Sairohith-sde/Agentflow_AI](https://github.com/Sairohith-sde/Agentflow_AI)`,
+      text: `### **Agentflow AI** — Autonomous Multi-Agent Automation Platform\n\n- **Architecture**: Features an autonomous **5-Agent Cooperative Execution Loop** (Planner, Generator, Validator, Executor, and Monitor with automated self-healing).\n- **Visual Builder**: Interactive **React Flow** drag-and-drop canvas for composing complex trigger-action pipelines.\n- **Security**: Built-in **AES-256 Encrypted Credential Vault** for safely managing OAuth credentials (Slack, Gmail, Discord, Sheets).\n- **Real-Time Engine**: Step-by-step live event streaming over **Socket.IO** and background task processing with **Redis BullMQ**.\n- **Tech Stack**: Next.js 15, React 19, Node.js, Express, MongoDB, Socket.IO, Redis, React Flow.\n\n**Live App**: [agentflow-client.vercel.app](https://agentflow-client.vercel.app/)\n**GitHub**: [github.com/Sairohith-sde/Agentflow_AI](https://github.com/Sairohith-sde/Agentflow_AI)`,
       sources: [{ title: 'Agentflow AI Specification', url: 'https://agentflow-client.vercel.app/' }]
     };
   }
@@ -236,7 +247,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 4: Specific Project - GreenOps Code Auditor
   if (q.includes('greenops') || q.includes('carbon') || q.includes('big-o') || q.includes('complexity') || q.includes('auditor') || q.includes('idea2impact')) {
     return {
-      text: `### **GreenOps Code Auditor** — AI Algorithmic Eco-Efficiency Analyzer\n*(Idea2Impact 2026 Nominee)*\n\n- **Static AST Parsing**: Ingests and deterministically parses Python, Java, C, and C++ source code.\n- **Complexity & Thermal Modeling**: Computes theoretical Big-O complexity from O(1) to O(N³) and evaluates CPU thermal energy waste before cloud deployment.\n- **Carbon Penalty Score**: Computes a 0–100 heuristic eco-efficiency score and suggests automated algorithmic refactoring.\n- **Robust Schema Layer**: FastAPI powered by Google Gemini 2.5 Flash API with strict **Pydantic** JSON schema validation.\n\n🔗 **Live App**: [greenops-code-auditor-eight.vercel.app](https://greenops-code-auditor-eight.vercel.app/)\n💻 **GitHub**: [github.com/Sairohith-sde/greenops-code-auditor](https://github.com/Sairohith-sde/greenops-code-auditor)`,
+      text: `### **GreenOps Code Auditor** — AI Algorithmic Eco-Efficiency Analyzer\n*(Idea2Impact 2026 Nominee)*\n\n- **Static AST Parsing**: Ingests and deterministically parses Python, Java, C, and C++ source code.\n- **Complexity & Thermal Modeling**: Computes theoretical Big-O complexity from O(1) to O(N³) and evaluates CPU thermal energy waste before cloud deployment.\n- **Carbon Penalty Score**: Computes a 0–100 heuristic eco-efficiency score and suggests automated algorithmic refactoring.\n- **Robust Schema Layer**: FastAPI powered by Google Gemini 2.5 Flash API with strict **Pydantic** JSON schema validation.\n\n**Live App**: [greenops-code-auditor-eight.vercel.app](https://greenops-code-auditor-eight.vercel.app/)\n**GitHub**: [github.com/Sairohith-sde/greenops-code-auditor](https://github.com/Sairohith-sde/greenops-code-auditor)`,
       sources: [{ title: 'GreenOps Code Auditor Spec', url: 'https://greenops-code-auditor-eight.vercel.app/' }]
     };
   }
@@ -244,7 +255,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 5: Specific Project - Sahayak AI
   if (q.includes('sahayak') || q.includes('clinical') || q.includes('medical') || q.includes('healthcare') || q.includes('nhm') || q.includes('doctor')) {
     return {
-      text: `### **Sahayak AI** — NHM 2026 Clinical Decision-Support Portal\n\n- **National Health Mission Compliance**: Engineered under India NHM 2026 directives for rural frontline health workers (ASHA/ANM) and PHC Medical Officers.\n- **Dual-Engine AI Pipeline**: Cloud Gemini API for primary inference with automated local **Ollama LLM fallback** when health sub-centers operate offline.\n- **Voice-First Ingestion**: Transcribes unstructured voice observations into structured, non-prescriptive medical reports.\n- **Real-Time Escalations**: Server-Sent Events (SSE) live escalation tracing with JWT role-based security.\n\n🔗 **Live App**: [sahayak-portal-nhm.vercel.app/login](https://sahayak-portal-nhm.vercel.app/login)\n💻 **GitHub**: [github.com/Sairohith-sde/sahayak-ai](https://github.com/Sairohith-sde/sahayak-ai)`,
+      text: `### **Sahayak AI** — NHM 2026 Clinical Decision-Support Portal\n\n- **National Health Mission Compliance**: Engineered under India NHM 2026 directives for rural frontline health workers (ASHA/ANM) and PHC Medical Officers.\n- **Dual-Engine AI Pipeline**: Cloud Gemini API for primary inference with automated local **Ollama LLM fallback** when health sub-centers operate offline.\n- **Voice-First Ingestion**: Transcribes unstructured voice observations into structured, non-prescriptive medical reports.\n- **Real-Time Escalations**: Server-Sent Events (SSE) live escalation tracing with JWT role-based security.\n\n**Live App**: [sahayak-portal-nhm.vercel.app/login](https://sahayak-portal-nhm.vercel.app/login)\n**GitHub**: [github.com/Sairohith-sde/sahayak-ai](https://github.com/Sairohith-sde/sahayak-ai)`,
       sources: [{ title: 'Sahayak AI Portal Spec', url: 'https://sahayak-portal-nhm.vercel.app/login' }]
     };
   }
@@ -252,7 +263,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 6: Specific Project - StudentPaste
   if (q.includes('studentpaste') || q.includes('keystroke') || q.includes('clipboard') || q.includes('anti-indent') || q.includes('typing')) {
     return {
-      text: `### **StudentPaste** — Cross-Device Clipboard & Keystroke Automator\n\n- **Hardware Keystroke Simulation**: Emulates native OS keystrokes with configurable microsecond intervals, typing text hands-free into restrictive desktop environments.\n- **Anti-AutoIndent Shield**: Neutralizes aggressive IDE auto-indentation and formatting blocks.\n- **Cross-Platform**: Real-time WebSocket synchronization across mobile, macOS, and Windows.\n\n🔗 **Live Website**: [studentpaste.app](https://studentpaste.app)\n💻 **GitHub**: [github.com/Sairohith-sde/studentpaste](https://github.com/Sairohith-sde/studentpaste)`,
+      text: `### **StudentPaste** — Cross-Device Clipboard & Keystroke Automator\n\n- **Hardware Keystroke Simulation**: Emulates native OS keystrokes with configurable microsecond intervals, typing text hands-free into restrictive desktop environments.\n- **Anti-AutoIndent Shield**: Neutralizes aggressive IDE auto-indentation and formatting blocks.\n- **Cross-Platform**: Real-time WebSocket synchronization across mobile, macOS, and Windows.\n\n**Live Website**: [studentpaste.app](https://studentpaste.app)\n**GitHub**: [github.com/Sairohith-sde/studentpaste](https://github.com/Sairohith-sde/studentpaste)`,
       sources: [{ title: 'StudentPaste Production Utility', url: 'https://studentpaste.app' }]
     };
   }
