@@ -80,7 +80,7 @@ export default function Skills() {
         </div>
 
         {/* Categorized Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
           {Object.entries(portfolioData.skills).map(([category, skillList], idx) => (
             <motion.div
               key={category}
