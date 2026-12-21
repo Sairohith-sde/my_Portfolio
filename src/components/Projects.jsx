@@ -142,8 +142,20 @@ export default function Projects() {
                   </div>
 
                   {/* Content layout (horizontal split for flagship on desktop) */}
+                  {!isFlagship && project.image && (
+                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050505] mb-5">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} live preview`}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                  )}
+
                   <div className={isFlagship ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center' : ''}>
-                    <div className={isFlagship ? 'lg:col-span-7' : ''}>
+                    <div className={isFlagship ? 'lg:col-span-6' : ''}>
                       <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#f4ff80] transition-colors">
                         {project.title}
                       </h3>
@@ -155,20 +167,44 @@ export default function Projects() {
                           {project.impact}
                         </p>
                       )}
-                      <p className="text-slate-400 text-sm leading-relaxed mb-6 lg:mb-0">
+                      <p className="text-slate-400 text-sm leading-relaxed mb-5">
                         {project.description}
                       </p>
+
+                      {isFlagship && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-black/70 border border-white/10">
+                          {project.metrics.map((m, mIdx) => (
+                            <div key={mIdx} className="text-left">
+                              <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wide">{m.label}</p>
+                              <p className="text-xs font-semibold text-slate-100 leading-snug mt-0.5">{m.value}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    {/* Architecture Metrics Grid */}
-                    <div className={`${isFlagship ? 'lg:col-span-5' : ''} grid grid-cols-1 sm:grid-cols-3 ${isFlagship ? 'lg:grid-cols-1' : ''} gap-2.5 p-3.5 rounded-xl bg-black/70 border border-white/10 mb-6 ${isFlagship ? 'lg:mb-0' : ''}`}>
-                      {project.metrics.map((m, mIdx) => (
-                        <div key={mIdx} className="text-left">
-                          <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wide">{m.label}</p>
-                          <p className="text-xs font-semibold text-slate-100 leading-snug mt-0.5">{m.value}</p>
+                    {isFlagship && project.image ? (
+                      <div className="lg:col-span-6">
+                        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/15 bg-[#050505] shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+                          <img
+                            src={project.image}
+                            alt={`${project.title} live preview`}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-black/70 border border-white/10 mb-6">
+                        {project.metrics.map((m, mIdx) => (
+                          <div key={mIdx} className="text-left">
+                            <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wide">{m.label}</p>
+                            <p className="text-xs font-semibold text-slate-100 leading-snug mt-0.5">{m.value}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -234,6 +270,16 @@ export default function Projects() {
               <p className="text-xs sm:text-sm font-mono text-[#e8ff19]/90 mt-1 mb-4">
                 {selectedProject.subtitle}
               </p>
+
+              {selectedProject.image && (
+                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/12 bg-[#050505] mb-5">
+                  <img
+                    src={selectedProject.image}
+                    alt={`${selectedProject.title} live preview`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              )}
 
               {selectedProject.impact && (
                 <p className="text-sm sm:text-base font-semibold text-white leading-snug mb-4 pl-3.5 border-l-2 border-[#e8ff19]">

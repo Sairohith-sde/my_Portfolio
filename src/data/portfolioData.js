@@ -30,6 +30,7 @@ export const portfolioData = {
     {
       "id": "vocalrohith",
       "title": "VocalRohith AI",
+      "image": "/projects/vocalrohith.webp",
       "category": "ai",
       "subtitle": "Interactive AI Voice Digital Twin & Knowledge Agent",
       "impact": "Answers visitor & client questions live by voice in under 400ms — no typing needed.",
@@ -66,6 +67,7 @@ export const portfolioData = {
     {
       "id": "agentflow",
       "title": "Agentflow AI",
+      "image": "/projects/agentflow.webp",
       "category": "ai",
       "subtitle": "Autonomous Multi-Agent Automation Platform",
       "impact": "Replaces manual Gmail, Slack & Sheets ops with self-healing autonomous AI workflows.",
@@ -103,6 +105,7 @@ export const portfolioData = {
     {
       "id": "greenops",
       "title": "GreenOps Code Auditor",
+      "image": "/projects/greenops.webp",
       "category": "ai",
       "subtitle": "AI-Powered Algorithmic Efficiency Analyzer",
       "impact": "Catches slow, CPU-wasting loops before deployment and suggests faster refactors automatically.",
@@ -138,6 +141,7 @@ export const portfolioData = {
     {
       "id": "sahayak",
       "title": "Sahayak AI",
+      "image": "/projects/sahayak.webp",
       "category": "fullstack",
       "subtitle": "NHM Clinical Decision-Support & Auto-Reporting Portal",
       "impact": "Turns frontline voice field notes into structured medical reports — even offline.",
@@ -175,6 +179,7 @@ export const portfolioData = {
     {
       "id": "studentpaste",
       "title": "StudentPaste",
+      "image": "/projects/studentpaste.webp",
       "category": "tools",
       "subtitle": "Cross-Device Clipboard & Keystroke Automator",
       "impact": "Syncs snippets from phone to desktop and types them hands-free inside locked-down IDEs.",

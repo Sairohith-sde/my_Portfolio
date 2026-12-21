@@ -17,110 +17,13 @@ import {
 import CornerButton from './CornerButton';
 import { portfolioData } from '../data/portfolioData';
 
-// Crisp bespoke live mini-UI visuals for each flagship build in the hero showreel
-function MiniVisual({ id }) {
-  if (id === 'vocalrohith') {
-    const bars = [26, 52, 82, 46, 94, 62, 34, 78, 56, 40, 88, 48, 30];
-    return (
-      <div className="h-24 w-full flex items-center justify-center gap-1 px-4 rounded-xl bg-[#050505] border border-white/5 overflow-hidden">
-        {bars.map((h, i) => (
-          <motion.span
-            key={i}
-            animate={{ height: [`${Math.max(18, h * 0.45)}%`, `${h}%`, `${Math.max(18, h * 0.55)}%`] }}
-            transition={{
-              duration: 1.4 + (i % 4) * 0.25,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: i * 0.08,
-            }}
-            className="w-1.5 rounded-full bg-gradient-to-t from-[#e8ff19]/30 via-[#e8ff19] to-white"
-            style={{ height: `${h}%` }}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  if (id === 'agentflow') {
-    return (
-      <div className="h-24 w-full relative flex items-center justify-between px-4 rounded-xl bg-[#050505] border border-white/5 overflow-hidden">
-        <div className="absolute inset-0 bg-dot-grid opacity-30" />
-        <svg viewBox="0 0 220 70" className="absolute inset-0 w-full h-full" aria-hidden="true">
-          <path d="M 38 35 C 72 35, 72 16, 110 16" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
-          <path d="M 38 35 C 72 35, 72 54, 110 54" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
-          <path d="M 110 16 C 148 16, 148 35, 182 35" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
-          <path d="M 110 54 C 148 54, 148 35, 182 35" fill="none" stroke="rgba(232,255,25,0.4)" strokeWidth="1.5" />
-        </svg>
-        <div className="relative z-10 w-6 h-6 rounded-md bg-white/5 border border-white/15 flex items-center justify-center">
-          <span className="w-2 h-2 rounded-full bg-[#e8ff19]" />
-        </div>
-        <div className="relative z-10 flex flex-col gap-3">
-          <div className="px-2 py-0.5 rounded bg-[#e8ff19]/12 border border-[#e8ff19]/35 text-[8px] font-mono text-[#f9ffb3]">PLAN</div>
-          <div className="px-2 py-0.5 rounded bg-[#e8ff19]/12 border border-[#e8ff19]/35 text-[8px] font-mono text-[#f9ffb3]">HEAL</div>
-        </div>
-        <div className="relative z-10 w-6 h-6 rounded-md bg-[#e8ff19]/20 border border-[#e8ff19]/50 flex items-center justify-center">
-          <Workflow className="w-3 h-3 text-[#e8ff19]" />
-        </div>
-      </div>
-    );
-  }
-
-  if (id === 'greenops') {
-    const metrics = [
-      { label: 'O(n²)', w: '88%', color: 'bg-slate-600' },
-      { label: 'O(n log n)', w: '42%', color: 'bg-[#e8ff19]/80' },
-      { label: 'O(n)', w: '24%', color: 'bg-[#e8ff19]' },
-    ];
-    return (
-      <div className="h-24 w-full flex flex-col justify-center gap-2 px-4 rounded-xl bg-[#050505] border border-white/5">
-        {metrics.map((m) => (
-          <div key={m.label} className="flex items-center gap-2">
-            <span className="text-[9px] font-mono text-slate-400 w-14 text-left shrink-0">{m.label}</span>
-            <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden">
-              <div className={`h-full rounded-full ${m.color}`} style={{ width: m.w }} />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (id === 'sahayak') {
-    return (
-      <div className="h-24 w-full flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#050505] border border-white/5">
-        <div className="px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-center">
-          <Sparkles className="w-3.5 h-3.5 text-[#e8ff19] mx-auto mb-1" />
-          <p className="text-[8px] font-mono text-slate-300">Gemini Cloud</p>
-        </div>
-        <span className="text-[10px] font-mono text-[#e8ff19]/70">⇄</span>
-        <div className="px-2.5 py-2 rounded-lg bg-[#e8ff19]/10 border border-[#e8ff19]/30 text-center">
-          <Cpu className="w-3.5 h-3.5 text-[#e8ff19] mx-auto mb-1" />
-          <p className="text-[8px] font-mono text-[#f9ffb3]">Ollama Local</p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-24 w-full flex flex-col justify-center gap-1.5 px-4 rounded-xl bg-[#050505] border border-white/5 text-left font-mono">
-      <div className="flex items-center gap-1.5 mb-0.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-        <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-        <span className="w-1.5 h-1.5 rounded-full bg-[#e8ff19]" />
-        <span className="text-[8px] text-slate-500 ml-1">sync.ts</span>
-      </div>
-      <p className="text-[9px] text-slate-400"><span className="text-[#e8ff19]">const</span> bridge = sync.connect();</p>
-      <p className="text-[9px] text-slate-300">bridge.<span className="text-[#f4ff80]">type</span>(clipboard);</p>
-    </div>
-  );
-}
-
 const SHOWREEL_ITEMS = [
   {
     id: 'vocalrohith',
     title: 'VocalRohith AI',
     meta: '< 400ms Voice Twin',
     href: 'https://vocalrohithai.vercel.app/',
+    image: '/projects/vocalrohith.webp',
     badge: 'Flagship',
   },
   {
@@ -128,6 +31,7 @@ const SHOWREEL_ITEMS = [
     title: 'Agentflow AI',
     meta: '5-Agent Automation',
     href: 'https://agentflow-client.vercel.app/',
+    image: '/projects/agentflow.webp',
     badge: 'Agentic',
   },
   {
@@ -135,6 +39,7 @@ const SHOWREEL_ITEMS = [
     title: 'GreenOps Auditor',
     meta: 'Big-O Eco Analysis',
     href: 'https://greenops-code-auditor-eight.vercel.app/',
+    image: '/projects/greenops.webp',
     badge: 'Nominee',
   },
   {
@@ -142,6 +47,7 @@ const SHOWREEL_ITEMS = [
     title: 'Sahayak AI',
     meta: 'Dual-Engine Clinical',
     href: 'https://sahayak-portal-nhm.vercel.app/login',
+    image: '/projects/sahayak.webp',
     badge: 'Offline AI',
   },
   {
@@ -149,6 +55,7 @@ const SHOWREEL_ITEMS = [
     title: 'StudentPaste',
     meta: 'Keystroke Sync Tool',
     href: 'https://studentpaste.app',
+    image: '/projects/studentpaste.webp',
     badge: 'Live Tool',
   },
 ];
@@ -282,10 +189,18 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 data-card="true"
-                className="group w-[260px] sm:w-[290px] shrink-0 rounded-2xl bg-[#0b0b0b]/92 border border-white/10 hover:border-[#e8ff19]/45 p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] text-left"
+                className="group w-[268px] sm:w-[300px] shrink-0 rounded-2xl bg-[#0b0b0b]/95 border border-white/10 hover:border-[#e8ff19]/50 p-2.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] text-left"
               >
-                <MiniVisual id={item.id} />
-                <div className="mt-3 px-1 flex items-center justify-between gap-2">
+                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050505]">
+                  <img
+                    src={item.image}
+                    alt={`${item.title} live preview`}
+                    loading="eager"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+                </div>
+                <div className="mt-2.5 px-1 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-white group-hover:text-[#e8ff19] transition-colors truncate">
                       {item.title}
