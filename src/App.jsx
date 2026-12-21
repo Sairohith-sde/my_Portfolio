@@ -5,7 +5,6 @@ import Projects from './components/Projects'
 import BuildFlow from './components/BuildFlow'
 import Skills from './components/Skills'
 import About from './components/About'
-import Faq from './components/Faq'
 import Contact from './components/Contact'
 import SpotlightCta from './components/SpotlightCta'
 import Footer from './components/Footer'
@@ -25,7 +24,6 @@ export default function App() {
         <BuildFlow />
         <Skills />
         <About />
-        <Faq />
         <Contact />
         <SpotlightCta />
       </main>

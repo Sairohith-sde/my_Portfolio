@@ -13,7 +13,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
-      const sections = ['hero', 'projects', 'flow', 'skills', 'about', 'faq', 'contact'];
+      const sections = ['hero', 'projects', 'flow', 'skills', 'about', 'contact'];
       const scrollPos = window.scrollY + 240;
 
       for (const section of sections) {
@@ -58,7 +58,7 @@ export default function Navbar() {
     { label: 'Projects', href: '#projects', id: 'projects' },
     { label: 'Flow', href: '#flow', id: 'flow' },
     { label: 'Skills', href: '#skills', id: 'skills' },
-    { label: 'FAQ', href: '#faq', id: 'faq' },
+    { label: 'About', href: '#about', id: 'about' },
     { label: 'Contact', href: '#contact', id: 'contact' }
   ];
 

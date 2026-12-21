@@ -12,7 +12,7 @@ export default function Footer() {
     { label: 'Projects', href: '#projects' },
     { label: 'How I Build', href: '#flow' },
     { label: 'Skills', href: '#skills' },
-    { label: 'Quick Answers', href: '#faq' },
+    { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
 
