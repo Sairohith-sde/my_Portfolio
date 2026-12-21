@@ -2,39 +2,41 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Workflow, Mic, ShieldCheck, Rocket, FileCode2 } from 'lucide-react';
 
+// Exact vertical centers for 3 h-[74px] cards inside a h-[280px] container with flex-col justify-between:
+// Card 1 center: 37 | Card 2 center: 140 | Card 3 center: 243
 const TRACKS = [
   {
     id: 'agents',
     label: 'Multi-Agent Workflows',
     project: 'Agentflow AI',
     icon: Workflow,
-    pathLeft: 'M 170 140 C 260 140, 290 48, 390 48',
-    pathRight: 'M 610 48 C 710 48, 740 140, 830 140',
-    dur: '3.4s',
-    begin: '0s',
-    beginRight: '1.7s',
+    yEnd: 37,
+    leftPath: 'M 0 140 C 78 140, 82 37, 160 37',
+    rightPath: 'M 0 37 C 78 37, 82 140, 160 140',
+    delayLeft: '0s',
+    delayRight: '1.1s',
   },
   {
     id: 'voice',
     label: 'Voice & RAG Systems',
     project: 'VocalRohith AI · Sahayak AI',
     icon: Mic,
-    pathLeft: 'M 170 140 L 390 140',
-    pathRight: 'M 610 140 L 830 140',
-    dur: '2.9s',
-    begin: '0.6s',
-    beginRight: '2.05s',
+    yEnd: 140,
+    leftPath: 'M 0 140 L 160 140',
+    rightPath: 'M 0 140 L 160 140',
+    delayLeft: '0.45s',
+    delayRight: '1.55s',
   },
   {
     id: 'tooling',
     label: 'Static Analysis & Tooling',
     project: 'GreenOps · StudentPaste',
     icon: ShieldCheck,
-    pathLeft: 'M 170 140 C 260 140, 290 232, 390 232',
-    pathRight: 'M 610 232 C 710 232, 740 140, 830 140',
-    dur: '3.8s',
-    begin: '1.1s',
-    beginRight: '3.0s',
+    yEnd: 243,
+    leftPath: 'M 0 140 C 78 140, 82 243, 160 243',
+    rightPath: 'M 0 243 C 78 243, 82 140, 160 140',
+    delayLeft: '0.9s',
+    delayRight: '2.0s',
   },
 ];
 
@@ -78,114 +80,169 @@ export default function BuildFlow() {
           </motion.div>
         </div>
 
-        {/* Desktop Animated SVG Node-and-Path Flowchart */}
-        <div className="hidden lg:block relative max-w-5xl mx-auto">
-          <div className="relative h-[280px]">
-            <svg
-              viewBox="0 0 1000 280"
-              className="absolute inset-0 w-full h-full overflow-visible"
+        {/* Desktop Pixel-Locked 5-Column Flowchart */}
+        <div className="hidden lg:grid grid-cols-[184px_1fr_256px_1fr_184px] items-center max-w-5xl mx-auto h-[280px]">
+          {/* Col 1: Left Node (Problem / Spec) */}
+          <div className="relative px-5 py-5 rounded-2xl bg-[#0c1220]/95 border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.65)] text-center z-10">
+            <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center mx-auto mb-2.5">
+              <FileCode2 className="w-4 h-4 text-[#22d3ee]" />
+            </div>
+            <p className="text-sm font-bold text-white">Problem / Spec</p>
+            <p className="text-[11px] font-mono text-slate-400 mt-0.5">Architecture first</p>
+            {/* Right port dot */}
+            <span
               aria-hidden="true"
-            >
-              <defs>
-                <filter id="cyanGlow" x="-60%" y="-60%" width="220%" height="220%">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-                  <feMerge>
-                    <feMergeNode in="coloredBlur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(34,211,238,0.22)" />
-                  <stop offset="50%" stopColor="rgba(34,211,238,0.65)" />
-                  <stop offset="100%" stopColor="rgba(34,211,238,0.22)" />
-                </linearGradient>
-              </defs>
+              className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]"
+            />
+          </div>
 
-              {TRACKS.map((track) => (
-                <g key={track.id}>
-                  {/* Base curved rails */}
-                  <path
-                    d={track.pathLeft}
-                    fill="none"
-                    stroke="url(#pathGrad)"
-                    strokeWidth="2"
+          {/* Col 2: Left SVG Connector Beams (edge-to-edge) */}
+          <svg
+            viewBox="0 0 160 280"
+            preserveAspectRatio="none"
+            className="w-full h-[280px] overflow-visible pointer-events-none"
+            aria-hidden="true"
+          >
+            {TRACKS.map((track) => (
+              <g key={`left-${track.id}`}>
+                {/* Solid crisp base rail */}
+                <path
+                  d={track.leftPath}
+                  fill="none"
+                  stroke="rgba(34,211,238,0.28)"
+                  strokeWidth="1.75"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {/* Soft outer glow trail */}
+                <path
+                  d={track.leftPath}
+                  fill="none"
+                  stroke="rgba(34,211,238,0.55)"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  pathLength="100"
+                  strokeDasharray="18 120"
+                  className="flow-beam-path"
+                  style={{
+                    animationDelay: track.delayLeft,
+                    filter: 'blur(2px)',
+                  }}
+                />
+                {/* Sharp bright core streak */}
+                <path
+                  d={track.leftPath}
+                  fill="none"
+                  stroke="#a5f3fc"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  pathLength="100"
+                  strokeDasharray="16 120"
+                  className="flow-beam-path"
+                  style={{ animationDelay: track.delayLeft }}
+                />
+              </g>
+            ))}
+          </svg>
+
+          {/* Col 3: Center 3 Track Cards (exact h-[74px] to align with SVG y=37, 140, 243) */}
+          <div className="h-[280px] flex flex-col justify-between z-10">
+            {TRACKS.map((track) => {
+              const Icon = track.icon;
+              return (
+                <div
+                  key={track.id}
+                  data-card="true"
+                  className="relative h-[74px] px-4 rounded-xl bg-[#0a1324]/95 border border-cyan-400/30 hover:border-cyan-400/70 shadow-[0_10px_30px_rgba(0,0,0,0.55)] flex flex-col items-center justify-center text-center transition-colors"
+                >
+                  {/* Left port dot */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-300/80"
                   />
-                  <path
-                    d={track.pathRight}
-                    fill="none"
-                    stroke="url(#pathGrad)"
-                    strokeWidth="2"
-                  />
-
-                  {/* Animated glowing pulse (Left -> Center) */}
-                  <circle r="4.5" fill="#67e8f9" filter="url(#cyanGlow)">
-                    <animateMotion
-                      dur={track.dur}
-                      begin={track.begin}
-                      repeatCount="indefinite"
-                      path={track.pathLeft}
-                    />
-                  </circle>
-
-                  {/* Animated glowing pulse (Center -> Right) */}
-                  <circle r="4.5" fill="#67e8f9" filter="url(#cyanGlow)">
-                    <animateMotion
-                      dur={track.dur}
-                      begin={track.beginRight}
-                      repeatCount="indefinite"
-                      path={track.pathRight}
-                    />
-                  </circle>
-                </g>
-              ))}
-            </svg>
-
-            {/* Left Node: Problem / Spec */}
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[176px]">
-              <div className="px-5 py-4 rounded-2xl bg-[#0c1220]/95 border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.6)] text-center">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center mx-auto mb-2">
-                  <FileCode2 className="w-4 h-4 text-[#22d3ee]" />
-                </div>
-                <p className="text-sm font-bold text-white">Problem / Spec</p>
-                <p className="text-[11px] font-mono text-slate-400 mt-0.5">Architecture first</p>
-              </div>
-            </div>
-
-            {/* Center 3 Track Pill Nodes */}
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 h-full w-[240px] flex flex-col justify-between py-2">
-              {TRACKS.map((track) => {
-                const Icon = track.icon;
-                return (
-                  <div
-                    key={track.id}
-                    data-card="true"
-                    className="px-4 py-3 rounded-xl bg-[#0a1324]/95 border border-cyan-400/25 hover:border-cyan-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-center transition-colors"
-                  >
-                    <div className="flex items-center justify-center gap-2 text-xs font-semibold text-white">
-                      <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
-                      <span>{track.label}</span>
-                    </div>
-                    <p className="text-[10px] font-mono text-slate-400 mt-0.5">{track.project}</p>
+                  <div className="flex items-center justify-center gap-2 text-xs font-semibold text-white">
+                    <Icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
+                    <span>{track.label}</span>
                   </div>
-                );
-              })}
-            </div>
-
-            {/* Right Node: Production Deploy */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[176px]">
-              <div className="px-5 py-4 rounded-2xl bg-[#081a2c]/95 border border-cyan-400/55 shadow-[0_0_40px_rgba(34,211,238,0.22)] text-center">
-                <div className="w-8 h-8 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-[#22d3ee] flex items-center justify-center mx-auto mb-2">
-                  <Rocket className="w-4 h-4" />
+                  <p className="text-[10px] font-mono text-slate-400 mt-1">{track.project}</p>
+                  {/* Right port dot */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-300/80"
+                  />
                 </div>
-                <p className="text-sm font-bold text-white">Production Deploy</p>
-                <p className="text-[11px] font-mono text-cyan-300/80 mt-0.5">Live & scalable</p>
-              </div>
+              );
+            })}
+          </div>
+
+          {/* Col 4: Right SVG Connector Beams (edge-to-edge) */}
+          <svg
+            viewBox="0 0 160 280"
+            preserveAspectRatio="none"
+            className="w-full h-[280px] overflow-visible pointer-events-none"
+            aria-hidden="true"
+          >
+            {TRACKS.map((track) => (
+              <g key={`right-${track.id}`}>
+                {/* Solid crisp base rail */}
+                <path
+                  d={track.rightPath}
+                  fill="none"
+                  stroke="rgba(34,211,238,0.28)"
+                  strokeWidth="1.75"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {/* Soft outer glow trail */}
+                <path
+                  d={track.rightPath}
+                  fill="none"
+                  stroke="rgba(34,211,238,0.55)"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  pathLength="100"
+                  strokeDasharray="18 120"
+                  className="flow-beam-path"
+                  style={{
+                    animationDelay: track.delayRight,
+                    filter: 'blur(2px)',
+                  }}
+                />
+                {/* Sharp bright core streak */}
+                <path
+                  d={track.rightPath}
+                  fill="none"
+                  stroke="#a5f3fc"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  pathLength="100"
+                  strokeDasharray="16 120"
+                  className="flow-beam-path"
+                  style={{ animationDelay: track.delayRight }}
+                />
+              </g>
+            ))}
+          </svg>
+
+          {/* Col 5: Right Node (Production Deploy) */}
+          <div className="relative px-5 py-5 rounded-2xl bg-[#081a2c]/95 border border-cyan-400/55 shadow-[0_0_40px_rgba(34,211,238,0.22)] text-center z-10">
+            {/* Left port dot */}
+            <span
+              aria-hidden="true"
+              className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]"
+            />
+            <div className="w-8 h-8 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-[#22d3ee] flex items-center justify-center mx-auto mb-2.5">
+              <Rocket className="w-4 h-4" />
             </div>
+            <p className="text-sm font-bold text-white">Production Deploy</p>
+            <p className="text-[11px] font-mono text-cyan-300/85 mt-0.5">Live & scalable</p>
           </div>
         </div>
 
         {/* Mobile / Tablet Vertical Pipeline */}
-        <div className="lg:hidden flex flex-col items-center gap-3 max-w-md mx-auto">
+        <div className="lg:hidden flex flex-col items-center gap-0 max-w-md mx-auto">
           <div className="w-full px-5 py-4 rounded-2xl bg-[#0c1220]/95 border border-white/15 text-center">
             <div className="flex items-center justify-center gap-2 text-sm font-bold text-white">
               <FileCode2 className="w-4 h-4 text-[#22d3ee]" />
@@ -194,9 +251,18 @@ export default function BuildFlow() {
             <p className="text-[11px] font-mono text-slate-400 mt-1">Architecture first</p>
           </div>
 
-          <div className="w-[2px] h-8 bg-gradient-to-b from-cyan-400/60 to-cyan-400/20 relative">
-            <span className="w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_10px_#22d3ee] absolute -left-[3px] top-1/2 animate-ping" />
-          </div>
+          <svg viewBox="0 0 2 36" className="w-[2px] h-9 overflow-visible" aria-hidden="true">
+            <path d="M 1 0 L 1 36" stroke="rgba(34,211,238,0.3)" strokeWidth="2" />
+            <path
+              d="M 1 0 L 1 36"
+              stroke="#a5f3fc"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              pathLength="100"
+              strokeDasharray="24 120"
+              className="flow-beam-path"
+            />
+          </svg>
 
           <div className="w-full space-y-2.5">
             {TRACKS.map((track) => {
@@ -218,7 +284,19 @@ export default function BuildFlow() {
             })}
           </div>
 
-          <div className="w-[2px] h-8 bg-gradient-to-b from-cyan-400/20 to-cyan-400/70" />
+          <svg viewBox="0 0 2 36" className="w-[2px] h-9 overflow-visible" aria-hidden="true">
+            <path d="M 1 0 L 1 36" stroke="rgba(34,211,238,0.3)" strokeWidth="2" />
+            <path
+              d="M 1 0 L 1 36"
+              stroke="#a5f3fc"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              pathLength="100"
+              strokeDasharray="24 120"
+              className="flow-beam-path"
+              style={{ animationDelay: '0.8s' }}
+            />
+          </svg>
 
           <div className="w-full px-5 py-4 rounded-2xl bg-[#081a2c]/95 border border-cyan-400/55 shadow-[0_0_32px_rgba(34,211,238,0.18)] text-center">
             <div className="flex items-center justify-center gap-2 text-sm font-bold text-white">
