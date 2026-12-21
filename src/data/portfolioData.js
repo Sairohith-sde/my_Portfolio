@@ -9,7 +9,7 @@ export const portfolioData = {
     "github": "https://github.com/Sairohith-sde",
     "linkedin": "https://linkedin.com/in/sai-rohith",
     "resumePath": "/Sai_Rohith_SWE_Resume1.docx",
-    "bio": "B.Tech Computer Science Engineering student at VIT-AP building full-stack applications and applied AI pipelines. Experienced in scalable backend architectures, autonomous multi-agent systems, and developer tooling with high performance and clean API contracts."
+    "bio": "B.Tech Computer Science Engineering student at VIT-AP building full-stack applications and applied AI pipelines. Experienced in autonomous multi-agent systems, voice AI workflows, and developer tooling built for real-world reliability."
   },
   "recruiterSnapshot": {
     "education": "B.Tech CSE @ VIT-AP (2024 - 2028)",
@@ -104,7 +104,7 @@ export const portfolioData = {
       "category": "ai",
       "subtitle": "AI-Powered Algorithmic Efficiency Analyzer",
       "description": "Static code analysis platform that deterministically parses source code (Python, Java, C, C++), computes Big O time complexity, and assigns a Carbon Penalty Score to refactor CPU-wasting loops before cloud deployment.",
-      "longDescription": "Built for the Idea2Impact 2026 hackathon. Integrates FastAPI backend with Gemini 2.5 Flash API via strict Pydantic JSON schema validation to evaluate algorithmic complexity, compute CPU thermal waste, and automatically refactor brute-force algorithms.",
+      "longDescription": "Built for the Idea2Impact 2026 hackathon. Integrates FastAPI with Gemini 2.5 Flash API via strict Pydantic JSON schema validation to evaluate algorithmic complexity, compute CPU thermal waste, and automatically refactor brute-force algorithms.",
       "tags": [
         "FastAPI",
         "Next.js 14",
@@ -267,7 +267,7 @@ export const portfolioData = {
         "icon": "Layers"
       }
     ],
-    "Backend & APIs": [
+    "Full-Stack & Real-Time": [
       {
         "name": "FastAPI",
         "level": "High-Perf",

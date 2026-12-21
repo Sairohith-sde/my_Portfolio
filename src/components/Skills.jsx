@@ -39,9 +39,9 @@ const CORE_PILLARS = [
     items: ['Gemini SDK', 'Multi-Agent Loops', 'RAG / TF-IDF', 'Ollama', 'Pydantic'],
   },
   {
-    title: 'Full-Stack & Backend',
+    title: 'Full-Stack Systems',
     icon: Server,
-    description: 'Real-time streaming APIs, auth, queues, and cloud deployments.',
+    description: 'End-to-end web apps with real-time streaming and cloud deployments.',
     items: ['FastAPI', 'Next.js 15', 'React 19', 'Node.js', 'MongoDB', 'Redis', 'Socket.IO'],
   },
 ];

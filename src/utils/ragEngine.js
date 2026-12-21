@@ -54,7 +54,7 @@ Key Features:
 - Performs static AST code evaluation on Python, Java, C, and C++ source code.
 - Evaluates algorithmic complexity from O(1) to O(N³) and computes thermal CPU energy waste.
 - Assigns a heuristic Carbon Penalty Score (0-100) with auto-refactoring recommendations.
-- Integrates a FastAPI backend with Google Gemini 2.5 Flash API with strict Pydantic JSON validation.
+- Integrates FastAPI with Google Gemini 2.5 Flash API with strict Pydantic JSON validation.
 - Tech Stack: FastAPI, Next.js 14, TypeScript, Python, Google GenAI SDK, Pydantic.
 - Live Deployment: https://greenops-code-auditor-eight.vercel.app/
 - GitHub: https://github.com/Sairohith-sde/greenops-code-auditor`
@@ -101,11 +101,11 @@ Key Features:
       keywords: ['skills', 'tech stack', 'languages', 'python', 'c++', 'javascript', 'typescript', 'sql', 'fastapi', 'node.js', 'express', 'mongodb', 'react', 'next.js', 'tailwind', 'gemini', 'agents', 'ollama', 'docker', 'git'],
       sourceName: 'Verified Skills Profile',
       sourceUrl: '#skills',
-      summary: 'Categorized technical toolsets across languages, autonomous AI/LLM engineering, backend APIs, and modern full-stack developer tools.',
+      summary: 'Categorized technical toolsets across languages, autonomous AI/LLM engineering, and modern full-stack developer tools.',
       content: `Sai Rohith's Technical Skillsets:
 - Core Languages: Python (Primary), C++ (Core Systems), JavaScript (ES6+), TypeScript, SQL, HTML5/CSS3.
 - AI / ML & LLMs: Google GenAI (Gemini SDK), Autonomous Multi-Agent Architectures, Ollama (Local LLMs), Pydantic Validation, Prompt-to-Workflow Synthesis, Spec-Driven Development.
-- Backend & APIs: FastAPI, Node.js, Express.js, RESTful Architecture, Server-Sent Events (SSE), Socket.IO / WebSockets, JWT Auth & RBAC.
+- Full-Stack & Real-Time: FastAPI, Node.js, Express.js, RESTful Architecture, Server-Sent Events (SSE), Socket.IO / WebSockets, JWT Auth & RBAC.
 - Databases & Frontend: MongoDB (Mongoose), React 19, Next.js 14/15, Tailwind CSS, Git/GitHub, Vercel, Render.`
     },
     {
@@ -236,7 +236,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 4: Specific Project - GreenOps Code Auditor
   if (q.includes('greenops') || q.includes('carbon') || q.includes('big-o') || q.includes('complexity') || q.includes('auditor') || q.includes('idea2impact')) {
     return {
-      text: `### **GreenOps Code Auditor** — AI Algorithmic Eco-Efficiency Analyzer\n*(Idea2Impact 2026 Nominee)*\n\n- **Static AST Parsing**: Ingests and deterministically parses Python, Java, C, and C++ source code.\n- **Complexity & Thermal Modeling**: Computes theoretical Big-O complexity from O(1) to O(N³) and evaluates CPU thermal energy waste before cloud deployment.\n- **Carbon Penalty Score**: Computes a 0–100 heuristic eco-efficiency score and suggests automated algorithmic refactoring.\n- **Robust API Layer**: FastAPI backend powered by Google Gemini 2.5 Flash API with strict **Pydantic** JSON schema validation.\n\n🔗 **Live App**: [greenops-code-auditor-eight.vercel.app](https://greenops-code-auditor-eight.vercel.app/)\n💻 **GitHub**: [github.com/Sairohith-sde/greenops-code-auditor](https://github.com/Sairohith-sde/greenops-code-auditor)`,
+      text: `### **GreenOps Code Auditor** — AI Algorithmic Eco-Efficiency Analyzer\n*(Idea2Impact 2026 Nominee)*\n\n- **Static AST Parsing**: Ingests and deterministically parses Python, Java, C, and C++ source code.\n- **Complexity & Thermal Modeling**: Computes theoretical Big-O complexity from O(1) to O(N³) and evaluates CPU thermal energy waste before cloud deployment.\n- **Carbon Penalty Score**: Computes a 0–100 heuristic eco-efficiency score and suggests automated algorithmic refactoring.\n- **Robust Schema Layer**: FastAPI powered by Google Gemini 2.5 Flash API with strict **Pydantic** JSON schema validation.\n\n🔗 **Live App**: [greenops-code-auditor-eight.vercel.app](https://greenops-code-auditor-eight.vercel.app/)\n💻 **GitHub**: [github.com/Sairohith-sde/greenops-code-auditor](https://github.com/Sairohith-sde/greenops-code-auditor)`,
       sources: [{ title: 'GreenOps Code Auditor Spec', url: 'https://greenops-code-auditor-eight.vercel.app/' }]
     };
   }
@@ -260,7 +260,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 7: Skills / Tech Stack
   if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('language') || q.includes('python') || q.includes('c++') || q.includes('react') || q.includes('know')) {
     return {
-      text: `Sai Rohith's **Verified Technical Stack**:\n\n- **Programming Languages**: Python (Primary), C++ (Systems/DSA), JavaScript (ES6+), TypeScript, SQL, HTML5/CSS3.\n- **AI / LLMs & Agents**: Google GenAI (Gemini SDK), Autonomous Multi-Agent Architectures, Ollama (Local LLMs), Pydantic JSON Validation, Spec-Driven Development.\n- **Backend & APIs**: FastAPI, Node.js & Express.js, REST API Architecture, Server-Sent Events (SSE), Socket.IO / WebSockets, JWT Authentication.\n- **Databases & Frontend**: MongoDB (Mongoose), React 19, Next.js 14/15, Tailwind CSS, Git/GitHub, Vercel, Render.`,
+      text: `Sai Rohith's **Verified Technical Stack**:\n\n- **Programming Languages**: Python (Primary), C++ (Systems/DSA), JavaScript (ES6+), TypeScript, SQL, HTML5/CSS3.\n- **AI / LLMs & Agents**: Google GenAI (Gemini SDK), Autonomous Multi-Agent Architectures, Ollama (Local LLMs), Pydantic JSON Validation, Spec-Driven Development.\n- **Full-Stack & Real-Time**: FastAPI, Node.js & Express.js, REST API Architecture, Server-Sent Events (SSE), Socket.IO / WebSockets, JWT Authentication.\n- **Databases & Frontend**: MongoDB (Mongoose), React 19, Next.js 14/15, Tailwind CSS, Git/GitHub, Vercel, Render.`,
       sources: [{ title: 'Technical Expertise Matrix', url: '#skills' }]
     };
   }
