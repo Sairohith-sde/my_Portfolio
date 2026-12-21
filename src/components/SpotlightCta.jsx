@@ -25,21 +25,21 @@ export default function SpotlightCta() {
         className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-8"
       >
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-[1.08]">
-          <span className="text-white block">Open for SDE & AI Roles.</span>
-          <span className="text-[#22d3ee] block mt-1">Let's Talk.</span>
+          <span className="text-white block">Have a Workflow to Automate?</span>
+          <span className="text-[#22d3ee] block mt-1">Let's Build It.</span>
         </h2>
 
         <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-          Available for engineering internships, full-time roles, and high-impact AI builds.
+          Partnering with founders, businesses, and engineering teams on autonomous agentic solutions and custom AI builds.
         </p>
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
           <CornerButton
-            href={`mailto:${portfolioData.personal.email}?subject=Opportunity%20for%20Sai%20Rohith`}
+            href={`mailto:${portfolioData.personal.email}?subject=Agentic%20AI%20Project%20Inquiry`}
             variant="white"
             className="px-9 py-3.5 text-sm"
           >
-            <span>Contact Me</span>
+            <span>Start a Project</span>
             <ArrowRight className="w-4 h-4" />
           </CornerButton>
         </div>

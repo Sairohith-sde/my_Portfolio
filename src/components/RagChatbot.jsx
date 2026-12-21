@@ -31,7 +31,7 @@ export default function RagChatbot() {
     'How does GreenOps compute Carbon Penalty?',
     'Tell me about Sahayak AI & Ollama fallback',
     'What is his core tech stack?',
-    'How do I contact Sai for an interview?'
+    'How do I start a project with Sai?'
   ];
 
   const scrollToBottom = () => {

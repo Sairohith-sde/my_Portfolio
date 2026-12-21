@@ -5,33 +5,33 @@ import { portfolioData } from '../data/portfolioData';
 
 const FAQ_ITEMS = [
   {
-    lead: 'WHAT ROLES',
-    trail: 'AM I OPEN TO?',
+    lead: 'WHAT AGENTIC SOLUTIONS',
+    trail: 'DO I BUILD?',
     answer:
-      'I am actively open to Software Development Engineering (SDE) and Applied AI / LLM Engineering internships and full-time opportunities — remote, hybrid, or on-site in India.',
+      'I build autonomous multi-agent workflow automations (Gmail, Slack, Discord, Sheets & custom tools), low-latency voice AI assistants, RAG chatbots grounded in your business data, and end-to-end web MVPs.',
+  },
+  {
+    lead: 'HOW DO WE',
+    trail: 'START A PROJECT?',
+    answer:
+      'Send a quick email describing the workflow or product idea you want built. I reply with a clear scope, architecture plan, and delivery timeline before any work begins.',
   },
   {
     lead: 'WHICH PROJECT',
-    trail: 'SHOULD I INSPECT FIRST?',
+    trail: 'SHOULD I TRY FIRST?',
     answer:
-      'Start with VocalRohith AI for low-latency voice + RAG engineering (< 400ms streaming), or Agentflow AI to see an autonomous 5-agent cooperative loop with Socket.IO live streaming and an AES-256 credential vault.',
+      'Try VocalRohith AI for live voice + RAG interaction (< 400ms streaming), or Agentflow AI to see a 5-agent cooperative automation loop with visual workflow building and self-healing execution.',
   },
   {
-    lead: 'WHAT IS MY',
-    trail: 'CORE ENGINEERING STACK?',
+    lead: 'AM I AVAILABLE FOR',
+    trail: 'BOTH FREELANCE & ROLES?',
     answer:
-      'Python, C++, TypeScript, FastAPI, Next.js 14/15, React 19, Node.js/Express, MongoDB, Redis, Socket.IO, Google GenAI (Gemini SDK), local Ollama fallback, and Pydantic validation.',
-  },
-  {
-    lead: 'CAN I WORK',
-    trail: 'ACROSS FULL-STACK & AI PIPELINES?',
-    answer:
-      'Yes. All 5 deployed apps in this portfolio were architected end-to-end — from API contracts, auth/RBAC, and LLM orchestration down to responsive UI and Vercel production deployment.',
+      'Yes. I take on select freelance Agentic AI builds for founders and businesses, while remaining open to high-impact SDE and Applied AI engineering roles.',
   },
   {
     lead: 'WHERE CAN I',
-    trail: 'DOWNLOAD YOUR RESUME?',
-    answer: `You can download the latest resume anytime using the Resume button in the top navigation bar, or reach me directly at ${portfolioData.personal.email}.`,
+    trail: 'REACH YOU OR GET YOUR RESUME?',
+    answer: `Email me directly at ${portfolioData.personal.email}, or grab the latest resume anytime using the Resume button in the top navigation bar.`,
   },
 ];
 
@@ -47,7 +47,7 @@ export default function Faq() {
         {/* Two-Tone Centered Header */}
         <div className="text-center mb-12">
           <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#22d3ee] mb-3">
-            RECRUITER_FAQ
+            FAQ
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
             <span className="text-white">Quick </span>

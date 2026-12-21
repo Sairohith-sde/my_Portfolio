@@ -276,7 +276,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 9: Contact / Hiring / Interview / Resume
   if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('interview') || q.includes('resume') || q.includes('reach') || q.includes('available')) {
     return {
-      text: `### **Recruiter Reachout & Availability**\n\n- **Status**: Open to **Software Development Engineering (SDE)** & **Applied AI** internships and full-time roles.\n- **Direct Email**: \`rohithsai523@gmail.com\`\n- **GitHub**: [github.com/Sairohith-sde](https://github.com/Sairohith-sde)\n- **LinkedIn**: [linkedin.com/in/sai-rohith](https://linkedin.com/in/sai-rohith)\n- **Resume**: You can download Sai's latest resume directly via the **Resume** button in the top navigation bar or [download resume here](${portfolioData.personal.resumePath}).`,
+      text: `### **Work With Sai Rohith**\n\n- **Services**: Autonomous Agentic Workflows, Voice & RAG AI Assistants, and Custom Full-Stack Builds for founders & teams.\n- **Availability**: Open to select freelance AI projects and high-impact engineering roles.\n- **Direct Email**: \`rohithsai523@gmail.com\`\n- **GitHub**: [github.com/Sairohith-sde](https://github.com/Sairohith-sde)\n- **LinkedIn**: [linkedin.com/in/sai-rohith](https://linkedin.com/in/sai-rohith)\n- **Resume**: Download directly from the top bar or [here](${portfolioData.personal.resumePath}).`,
       sources: [{ title: 'Direct Contact & Resume', url: '#contact' }]
     };
   }

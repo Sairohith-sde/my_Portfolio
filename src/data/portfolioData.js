@@ -2,14 +2,14 @@ export const portfolioData = {
   "personal": {
     "name": "Sai Rohith",
     "fullName": "Sai Rohith Pothuganti",
-    "title": "Full-Stack SDE & Applied AI Engineer",
-    "status": "Open to SDE & AI Engineering Opportunities",
+    "title": "Agentic AI Builder & Full-Stack Engineer",
+    "status": "Available for Agentic AI Projects & Select Roles",
     "location": "Amaravati, India",
     "email": "rohithsai523@gmail.com",
     "github": "https://github.com/Sairohith-sde",
     "linkedin": "https://linkedin.com/in/sai-rohith",
     "resumePath": "/Sai_Rohith_SWE_Resume1.docx",
-    "bio": "B.Tech Computer Science Engineering student at VIT-AP building full-stack applications and applied AI pipelines. Experienced in autonomous multi-agent systems, voice AI workflows, and developer tooling built for real-world reliability."
+    "bio": "I design and ship autonomous AI agents, voice assistants, and custom workflow automations for founders, teams, and businesses — alongside building high-craft full-stack products."
   },
   "recruiterSnapshot": {
     "education": "B.Tech CSE @ VIT-AP (2024 - 2028)",
@@ -23,8 +23,8 @@ export const portfolioData = {
       "MongoDB",
       "TypeScript"
     ],
-    "specialization": "Autonomous Multi-Agents · Full-Stack Systems · Developer Tooling",
-    "availability": "Available for SDE & AI Internships / Full-Time Roles"
+    "specialization": "Agentic Workflows · Voice AI Agents · Custom Automations",
+    "availability": "Taking Freelance Builds & Engineering Roles"
   },
   "projects": [
     {

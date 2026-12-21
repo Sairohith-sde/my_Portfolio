@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Terminal,
   Layers,
-  BookOpen,
-  Code2,
   Mic,
   Award,
   AudioWaveform,
   GitBranch,
   LayoutGrid,
+  Workflow,
+  Rocket,
+  GraduationCap,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { portfolioData } from '../data/portfolioData';
@@ -259,7 +259,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Recruiter 5-Second Snapshot Bento Card */}
+        {/* Agentic Solutions & Engineering Capabilities Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -268,17 +268,14 @@ export default function Hero() {
           className="mt-16 relative z-10"
         >
           <div className="rounded-2xl bg-[#0a0e18]/90 border border-white/10 p-6 sm:p-7 backdrop-blur-md text-left hover:border-cyan-400/25 transition-colors">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/8 mb-5">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-cyan-400/10 text-[#22d3ee] border border-cyan-400/20">
-                  <Terminal className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white font-mono tracking-wide">
-                    RECRUITER_SNAPSHOT.json
-                  </h3>
-                  <p className="text-xs text-slate-400">5-Second Direct Technical Evaluation</p>
-                </div>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/8 mb-6">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#22d3ee]">
+                  AGENTIC_SOLUTIONS
+                </p>
+                <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                  What I Build for Founders, Teams & Businesses
+                </h3>
               </div>
               <span className="inline-flex items-center gap-1.5 self-start md:self-auto px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -287,51 +284,52 @@ export default function Hero() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Education */}
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-white/5 text-[#22d3ee] shrink-0 border border-white/5">
-                  <BookOpen className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
+                  <Workflow className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400 font-mono">Education</p>
-                  <p className="text-sm font-semibold text-slate-100 mt-0.5">
-                    {portfolioData.recruiterSnapshot.education}
+                  <p className="text-sm font-semibold text-white">Agentic Workflows</p>
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
+                    Autonomous multi-agent pipelines connecting Gmail, Slack, Sheets & custom tools with self-healing runs.
                   </p>
                 </div>
               </div>
 
-              {/* Core Tech Stack */}
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-white/5 text-[#22d3ee] shrink-0 border border-white/5">
-                  <Code2 className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
+                  <AudioWaveform className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400 font-mono">Core Tech Stack</p>
-                  <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    {portfolioData.recruiterSnapshot.coreStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-white/5 text-slate-200 border border-white/10"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Specialization */}
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-white/5 text-[#22d3ee] shrink-0 border border-white/5">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-mono">Specialization</p>
-                  <p className="text-xs font-medium text-slate-300 leading-relaxed mt-0.5">
-                    {portfolioData.recruiterSnapshot.specialization}
+                  <p className="text-sm font-semibold text-white">Voice & RAG Assistants</p>
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
+                    Low-latency voice twins and grounded AI chatbots trained on your docs, FAQs, and business knowledge.
                   </p>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-cyan-400/10 text-[#22d3ee] shrink-0 border border-cyan-400/20">
+                  <Rocket className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-white">Custom Web & MVP Builds</p>
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
+                    Production-ready Next.js & FastAPI apps shipped end-to-end for startups and rapid product launches.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-white/8 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <GraduationCap className="w-3.5 h-3.5 text-[#22d3ee]" />
+                <span>{portfolioData.recruiterSnapshot.education}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-[#22d3ee]" />
+                <span>5 Live Production Deployments</span>
+              </span>
             </div>
           </div>
         </motion.div>

@@ -31,7 +31,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
-              Full-Stack Software Engineer & Applied AI Developer building autonomous multi-agent platforms and low-latency voice systems.
+              Independent AI engineer building autonomous agentic workflows, voice assistants, and custom full-stack solutions for founders & teams.
             </p>
             <a
               href={`mailto:${portfolioData.personal.email}`}
