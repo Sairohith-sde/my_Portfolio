@@ -141,7 +141,7 @@ Key Features:
 - Status: Actively open to Software Development Engineering (SDE) and AI/ML Engineering roles & internships.
 - Email: rohithsai523@gmail.com
 - GitHub: https://github.com/Sairohith-sde
-- LinkedIn: https://linkedin.com/in/sai-rohith
+- LinkedIn: https://www.linkedin.com/in/sairohith-pothuganti-709402309/
 - Location: Amaravati, India
 - Resume Download: ${portfolioData.personal.resumePath}`
     }
@@ -287,7 +287,7 @@ export function generateRagResponse(query, retrievedDocs) {
   // Intent 9: Contact / Hiring / Interview / Resume
   if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('interview') || q.includes('resume') || q.includes('reach') || q.includes('available')) {
     return {
-      text: `### **Work With Sai Rohith**\n\n- **Services**: Autonomous Agentic Workflows, Voice & RAG AI Assistants, and Custom Full-Stack Builds for founders & teams.\n- **Availability**: Open to select freelance AI projects and high-impact engineering roles.\n- **Direct Email**: \`rohithsai523@gmail.com\`\n- **GitHub**: [github.com/Sairohith-sde](https://github.com/Sairohith-sde)\n- **LinkedIn**: [linkedin.com/in/sai-rohith](https://linkedin.com/in/sai-rohith)\n- **Resume**: Download directly from the top bar or [here](${portfolioData.personal.resumePath}).`,
+      text: `### **Work With Sai Rohith**\n\n- **Services**: Autonomous Agentic Workflows, Voice & RAG AI Assistants, and Custom Full-Stack Builds for founders & teams.\n- **Availability**: Open to select freelance AI projects and high-impact engineering roles.\n- **Direct Email**: \`rohithsai523@gmail.com\`\n- **GitHub**: [github.com/Sairohith-sde](https://github.com/Sairohith-sde)\n- **LinkedIn**: [linkedin.com/in/sairohith-pothuganti-709402309](https://www.linkedin.com/in/sairohith-pothuganti-709402309/)\n- **Resume**: Download directly from the top bar or [here](${portfolioData.personal.resumePath}).`,
       sources: [{ title: 'Direct Contact & Resume', url: '#contact' }]
     };
   }

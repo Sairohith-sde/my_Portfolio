@@ -7,7 +7,7 @@ export const portfolioData = {
     "location": "Amaravati, India",
     "email": "rohithsai523@gmail.com",
     "github": "https://github.com/Sairohith-sde",
-    "linkedin": "https://linkedin.com/in/sai-rohith",
+    "linkedin": "https://www.linkedin.com/in/sairohith-pothuganti-709402309/",
     "resumePath": "/Sai_Rohith_SWE_Resume1.docx",
     "bio": "I design and ship autonomous AI agents, voice assistants, and custom workflow automations for founders, teams, and businesses — alongside building high-craft full-stack products."
   },

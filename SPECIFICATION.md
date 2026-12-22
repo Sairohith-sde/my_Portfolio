@@ -83,7 +83,7 @@ export const portfolioData = {
     email: "rohithsai523@gmail.com",
     github: "https://github.com/Sairohith-sde",
     livePortfolio: "https://sairohith1.vercel.app/",
-    linkedin: "https://linkedin.com/in/sai-rohith",
+    linkedin: "https://www.linkedin.com/in/sairohith-pothuganti-709402309/",
     bio: "B.Tech Computer Science Engineering student at VIT-AP building full-stack applications and applied AI pipelines. Focused on scalable backend systems, autonomous agentic workflows, and computer vision."
   },
   recruiterSnapshot: {
